@@ -528,6 +528,85 @@
   }
   .hnote b { color: var(--ink); font-weight: 600; }
 
+  /* ── 홀 코스 도면 ───────────────────── */
+  .hlay {
+    grid-column: 2 / 4;
+    margin: 7px 0 1px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #FFFDF6;
+    cursor: zoom-in;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .hlay img { display: block; width: 100%; height: auto; }
+  .hlay-cap {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    padding: 4px 9px 5px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+    background: var(--paper-2);
+    border-top: 1px solid var(--line-soft);
+  }
+  .hlay-cap .zoom { color: var(--gold); font-weight: 700; }
+  .hlay:active img { opacity: 0.92; }
+
+  /* ── 도면 확대 보기 ─────────────────── */
+  .lb {
+    position: fixed; inset: 0; z-index: 60;
+    background: rgba(6, 12, 10, 0.95);
+    display: none;
+    flex-direction: column;
+    overscroll-behavior: contain;
+  }
+  .lb.on { display: flex; }
+  .lb-bar {
+    display: flex; align-items: center; gap: 7px;
+    padding: calc(8px + env(safe-area-inset-top)) 10px 8px;
+    color: #F3E9D3;
+  }
+  .lb-bar .t {
+    flex: 1; min-width: 0;
+    font-size: 12px; font-weight: 600;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .lb-bar button {
+    flex: 0 0 auto;
+    border: 1px solid rgba(243, 233, 211, 0.32);
+    background: rgba(255, 255, 255, 0.09);
+    color: #F3E9D3;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .lb-bar button:active { background: rgba(255, 255, 255, 0.2); }
+  .lb-stage {
+    flex: 1;
+    min-height: 0;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    touch-action: none;
+  }
+  .lb-stage img {
+    max-width: 100%; max-height: 100%;
+    transform-origin: center center;
+    will-change: transform;
+    user-select: none; -webkit-user-select: none; -webkit-user-drag: none;
+    background: #FFFDF6;
+  }
+  .lb-foot {
+    padding: 5px 12px calc(9px + env(safe-area-inset-bottom));
+    text-align: center;
+    font-size: 10.5px;
+    color: rgba(243, 233, 211, 0.62);
+  }
+  body.lb-open { overflow: hidden; }
+
   /* ── 환산표 ─────────────────────────── */
   details.conv { margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); padding: 0 12px; }
   details.conv > summary {
@@ -580,6 +659,7 @@
 </head>
 <body>
 <div class="wrap">
+
   <a class="back" href="index.html">← 여행 체크리스트</a>
 
   <header class="cover">
@@ -616,9 +696,21 @@
     </div>
   </main>
 
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="코스 도면 확대">
+    <div class="lb-bar">
+      <span class="t" id="lbTitle"></span>
+      <button type="button" data-lb="out" aria-label="축소">－</button>
+      <button type="button" data-lb="in" aria-label="확대">＋</button>
+      <button type="button" data-lb="close">닫기</button>
+    </div>
+    <div class="lb-stage" id="lbStage"><img id="lbImg" alt=""></div>
+    <div class="lb-foot" id="lbFoot">두 손가락으로 확대·이동하거나 두 번 탭해 확대하세요</div>
+  </div>
+
   <footer class="foot">
     <p>거리·파·핸디캡은 각 골프장 공식 야디지 기준(미조베 CC 공식 홈페이지 · 가고시마 공항36CC 공식 · 아소 오쓰 GC/아코디아 공식). 환산 1 yd = 0.9144 m, 미터는 반올림.</p>
     <p>전략 메모 중 미조베·아소 오쓰는 각 코스 가이드의 홀 설명을 요약했고, 요코가와는 거리·핸디캡 기준으로 정리했습니다. 현장 핀 위치·바람에 맞춰 조정하세요.</p>
+    <p>홀별 코스 도면은 미조베 CC·가고시마 공항36CC 공식 홈페이지와 아코디아골프(아소 오쓰) 공식 예약 페이지의 도면을 그대로 내려받은 것입니다.</p>
     <a class="act" href="index.html">✅ 여행 체크리스트로 돌아가기</a>
   </footer>
 </div>
@@ -630,6 +722,7 @@
   var COURSES = [
     {
       id: 'mizobe',
+      layoutDir: 'img/mizobe', layoutExt: 'jpg',
       tab: '12/21 미조베',
       tabSub: '08:28 · OUT',
       dateLabel: '12/21 (월)',
@@ -691,6 +784,7 @@
     },
     {
       id: 'yokogawa',
+      layoutDir: 'img/yokogawa', layoutExt: 'jpg',
       tab: '12/22 공항36',
       tabSub: '08:14 · 요코가와 OUT',
       dateLabel: '12/22 (화)',
@@ -748,6 +842,7 @@
     },
     {
       id: 'aso',
+      layoutDir: 'img/aso', layoutExt: 'webp',
       tab: '12/23 아소 오쓰',
       tabSub: '07:30 · IN 먼저',
       dateLabel: '12/23 (수)',
@@ -1024,6 +1119,10 @@
     if (boxes[2]) boxes[2].querySelector('.k').textContent = '합계 (파 ' + sm.parTotal + ')';
   }
 
+  function layoutSrc(c, n) {
+    return c.layoutDir + '/' + (n < 10 ? '0' + n : n) + '.' + c.layoutExt;
+  }
+
   function renderNotes() {
     var c = cur(), ti = selTee(c), gi = selGreen(c);
     var html = '<div class="nt-head"><h3 class="nt-title">홀별 공략 메모</h3>' +
@@ -1043,6 +1142,12 @@
           '<div class="hdist"><b>' + nf(disp(yd)) + '</b><span class="u">' + unitShort() + '</span>' +
           '<small>' + otherDisp(yd) + '</small></div>' +
           '<p class="hnote">' + esc(h.note) + '</p>' +
+          '<figure class="hlay" role="button" tabindex="0" data-lb-src="' + layoutSrc(c, n) + '" ' +
+            'data-lb-title="' + esc(c.name) + ' ' + n + 'H · PAR ' + h.par + ' · ' + nf(disp(yd)) + unitShort() + '" ' +
+            'aria-label="' + esc(c.name) + ' ' + n + '번홀 코스 도면 확대">' +
+            '<img src="' + layoutSrc(c, n) + '" alt="' + esc(c.name) + ' ' + n + '번홀 코스 도면" loading="lazy" decoding="async">' +
+            '<figcaption class="hlay-cap"><span>공식 코스 도면</span><span class="zoom">눌러서 확대 ⤢</span></figcaption>' +
+          '</figure>' +
         '</div>';
       });
     });
@@ -1106,7 +1211,106 @@
   }
 
   /* ── 이벤트 ─────────────────────────── */
+  /* ── 도면 확대 보기 ─────────────────────── */
+  var lbEl = document.getElementById('lb');
+  var lbStage = document.getElementById('lbStage');
+  var lbImg = document.getElementById('lbImg');
+  var lbTitle = document.getElementById('lbTitle');
+  var lbS = 1, lbX = 0, lbY = 0, lbDrag = null, lbTapX = 0, lbTapY = 0, lbLastTap = 0;
+
+  function lbCenter() {
+    var r = lbStage.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  }
+  function lbApply() {
+    var sw = lbStage.clientWidth, sh = lbStage.clientHeight;
+    var iw = lbImg.offsetWidth * lbS, ih = lbImg.offsetHeight * lbS;
+    var mx = Math.max(0, (iw - sw) / 2), my = Math.max(0, (ih - sh) / 2);
+    if (lbX > mx) lbX = mx; if (lbX < -mx) lbX = -mx;
+    if (lbY > my) lbY = my; if (lbY < -my) lbY = -my;
+    lbImg.style.transform = 'translate(' + lbX.toFixed(1) + 'px,' + lbY.toFixed(1) + 'px) scale(' + lbS.toFixed(3) + ')';
+  }
+  function lbSetScale(ns, cx, cy) {
+    ns = Math.min(5, Math.max(1, ns));
+    if (ns === lbS) { lbApply(); return; }
+    var c = lbCenter();
+    if (cx === undefined) { cx = c.x; cy = c.y; }
+    var px = cx - c.x - lbX, py = cy - c.y - lbY;
+    var k = ns / lbS;
+    lbX -= px * (k - 1);
+    lbY -= py * (k - 1);
+    lbS = ns;
+    if (lbS === 1) { lbX = 0; lbY = 0; }
+    lbApply();
+  }
+  function lbOpen(src, title) {
+    lbTitle.textContent = title || '';
+    lbImg.alt = title || '';
+    lbImg.src = src;
+    lbS = 1; lbX = 0; lbY = 0; lbDrag = null; lbLastTap = 0;
+    lbEl.classList.add('on');
+    document.body.classList.add('lb-open');
+    lbApply();
+  }
+  function lbClose() {
+    lbEl.classList.remove('on');
+    document.body.classList.remove('lb-open');
+    lbDrag = null;
+  }
+
+  lbStage.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    lbDrag = { x: e.clientX, y: e.clientY, ox: lbX, oy: lbY, moved: 0 };
+    lbTapX = e.clientX; lbTapY = e.clientY;
+    if (lbS > 1) { try { lbStage.setPointerCapture(e.pointerId); } catch (err) {} }
+  });
+  lbStage.addEventListener('pointermove', function (e) {
+    if (!lbDrag) return;
+    var dx = e.clientX - lbDrag.x, dy = e.clientY - lbDrag.y;
+    lbDrag.moved = Math.max(lbDrag.moved, Math.abs(dx) + Math.abs(dy));
+    if (lbS > 1) { lbX = lbDrag.ox + dx; lbY = lbDrag.oy + dy; lbApply(); }
+  });
+  lbStage.addEventListener('pointerup', function (e) {
+    var d = lbDrag; lbDrag = null;
+    if (!d || d.moved > 14) return;
+    var now = Date.now();
+    if (now - lbLastTap < 340 && Math.abs(e.clientX - lbTapX) < 36 && Math.abs(e.clientY - lbTapY) < 36) {
+      lbSetScale(lbS > 1.05 ? 1 : 2.2, e.clientX, e.clientY);
+      lbLastTap = 0;
+    } else { lbLastTap = now; }
+  });
+  lbStage.addEventListener('pointercancel', function () { lbDrag = null; });
+  lbStage.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    lbSetScale(lbS * (e.deltaY < 0 ? 1.15 : 1 / 1.15), e.clientX, e.clientY);
+  }, { passive: false });
+
+  document.addEventListener('keydown', function (e) {
+    if (lbEl.classList.contains('on')) {
+      if (e.key === 'Escape') { lbClose(); return; }
+      if (e.key === '+' || e.key === '=') { lbSetScale(lbS * 1.5); return; }
+      if (e.key === '-') { lbSetScale(lbS / 1.5); return; }
+    }
+    if ((e.key === 'Enter' || e.key === ' ') && document.activeElement &&
+        document.activeElement.classList && document.activeElement.classList.contains('hlay')) {
+      e.preventDefault();
+      var f = document.activeElement;
+      lbOpen(f.getAttribute('data-lb-src'), f.getAttribute('data-lb-title'));
+    }
+  });
+
   document.addEventListener('click', function (e) {
+    var lbBtn = (e.target.closest) ? e.target.closest('[data-lb]') : null;
+    if (lbBtn) {
+      var act = lbBtn.getAttribute('data-lb');
+      if (act === 'close') lbClose();
+      else if (act === 'in') lbSetScale(lbS * 1.5);
+      else if (act === 'out') lbSetScale(lbS / 1.5);
+      return;
+    }
+    var fig = (e.target.closest) ? e.target.closest('.hlay') : null;
+    if (fig) { lbOpen(fig.getAttribute('data-lb-src'), fig.getAttribute('data-lb-title')); return; }
+
     var t = e.target.closest ? e.target.closest('button, a') : null;
     if (!t) return;
 
