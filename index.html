@@ -547,10 +547,11 @@
             <div class="day-title">구마모토 공항 (ZE967)</div>
             <div class="day-meta">14:00 스즈키 렌터카 8인승 미니밴 인수 · 현지 28,850엔 (12/13까지 무료취소)</div>
           </div>
-          <div class="day-box open-slot">
-            <div class="day-date">12.21 (월) · 가고시마 라운딩 (미정)</div>
-            <div class="day-title">골프장 &amp; 20~21일 숙소 확정 필요</div>
-            <div class="day-meta">후보: 체리시사이드·가모·기이레·기리시마·공항36 (일몰 17:18 → 11시 이전 티업 권장)</div>
+          <div class="day-box">
+            <div class="day-date">12.21 (월) · 08:28 티오프 (OUT 제1조)</div>
+            <div class="day-title">미조베 컨트리 클럽 (4명)</div>
+            <div class="day-meta">1인 8,380엔 (기본 7,087+소비세 708+이용세 480+기타 105) · 4인승 카트 · 식사 불포함</div>
+            <div class="day-meta">2인 출발 보증 (2명 시 +880엔/인) · 12/20~21 숙소 확정 필요</div>
           </div>
           <div class="day-box">
             <div class="day-date">12.22 (화) · 08:14 티오프</div>
@@ -566,11 +567,11 @@
         </div>
 
         <div class="weather-tip">
-          <strong>🌤️ 12월 하순 날씨 대비:</strong> 기리시마·아소 골프장 지대는 아침 <strong>3~5°C</strong>, 낮 <strong>12~15°C</strong>로 시내보다 2~4°C 더 춥고 바람이 불어요. 07:30~08:14 티오프에 <strong>핫팩·방풍 아우터·귀달이 모자</strong>를 꼭 챙기세요.
+          <strong>🌤️ 12월 하순 날씨 대비:</strong> 기리시마·아소 골프장 지대는 아침 <strong>3~5°C</strong>, 낮 <strong>12~15°C</strong>로 시내보다 2~4°C 더 춥고 바람이 불어요. 07:30~08:28 티오프에 <strong>핫팩·방풍 아우터·귀달이 모자</strong>를 꼭 챙기세요.
         </div>
 
         <div class="actions">
-          <a class="action-link primary" href="prompt:일본 골프 여행 체크리스트에서 12월 21일 골프장 예약 진행해줘">🏌️ 12/21 골프장 예약하기</a>
+          <a class="action-link primary" href="prompt:일본 골프 여행 체크리스트에서 12월 20~21일 숙소 확인해줘">🏨 12/20~21 숙소 확인하기</a>
           <a class="action-link" href="prompt:일본 골프 여행 체크리스트에서 빠진 준비물이나 일정 점검해줘">✅ 준비 상태 점검받기</a>
         </div>
 
@@ -594,7 +595,7 @@
 (function() {
   const ITEMS = [
     // admin
-    { id: 'res_golf_21', cat: 'admin', label: '12/21(월) 가고시마 골프장 확정·예약', note: '동지 전날 일몰 17:18 → 11시 이전 티업 권장', warn: '미정' },
+    { id: 'res_golf_21', cat: 'admin', label: '12/21(월) 미조베 컨트리 클럽 예약 확인', note: 'OUT 08:28 (제1조) · 4명 · 1인 8,380엔 (4인승 카트 · 식사 별도)' },
     { id: 'res_hotel_20', cat: 'admin', label: '12/20~21(2박) 숙소 예약 확인', note: '22일 ITO-STAY는 확정 (#1798456652)', warn: '확인 필요' },
     { id: 'res_flight', cat: 'admin', label: '항공권(ZE967) E-티켓 · 골프백 위탁수하물 규정', note: '이스타항공 위탁 무게·개수 사전 확인' },
     { id: 'res_idp', cat: 'admin', label: '국제운전면허증 & 한국 운전면허증 & 여권', note: '운전자 전원 지참 (스즈키 렌터카 14:00 인수)', warn: '필수' },
@@ -613,7 +614,7 @@
     { id: 'golf_pouch', cat: 'golf', label: '카트백 · 보온 텀블러 · 작은 수건', note: '따뜻한 물/차 담아 라운딩' },
 
     // wear
-    { id: 'wear_outer', cat: 'wear', label: '방풍·발수 아우터 & 경량 패딩 조끼', note: '12/22(08:14)·12/23(07:30) 새벽 티오프 대비' },
+    { id: 'wear_outer', cat: 'wear', label: '방풍·발수 아우터 & 경량 패딩 조끼', note: '12/21(08:28)·12/22(08:14)·12/23(07:30) 아침 티오프 대비' },
     { id: 'wear_inner', cat: 'wear', label: '기모 이너웨어 · 발열 내의 3~4벌', note: '고지대 아침 3~5°C 체감 대비' },
     { id: 'wear_pants', cat: 'wear', label: '방풍·기모 골프 바지 3벌 & 벨트', note: '바람 막아주는 원단 추천' },
     { id: 'wear_cap', cat: 'wear', label: '모자 / 귀달이 캡 · 넥워머', note: '선글라스도 함께 챙기기' },
@@ -622,7 +623,7 @@
     { id: 'wear_casual', cat: 'wear', label: '라운딩 후 편한 사복 · 온천용 속옷/양말', note: '골프장 대욕장/온천 이용 후 갈아입을 옷' },
 
     // pack
-    { id: 'pay_yen', cat: 'pack', label: '엔화 현금 준비', note: '렌터카 28,850엔 + 아소 오쓰 락커/목욕 440엔·주차·식대' },
+    { id: 'pay_yen', cat: 'pack', label: '엔화 현금 준비', note: '렌터카 28,850엔 + 미조베 8,380엔(식사 별도) + 아소 오쓰 락커/목욕 440엔 등' },
     { id: 'pay_cards', cat: 'pack', label: '해외결제 카드 2장 이상 (VISA/Master)', note: '트래블로그/트래블월렛 + 예비 신용카드' },
     { id: 'tech_adaptor', cat: 'pack', label: '일본 110V 돼지코 어댑터 (1~2개)', note: '멀티탭 하나 챙기면 4인 충전 편리' },
     { id: 'tech_battery', cat: 'pack', label: '보조배터리 (기내 수하물!) & 케이블', note: '위탁수하물 반입 금지 — 꼭 백팩/기내가방에!' },
