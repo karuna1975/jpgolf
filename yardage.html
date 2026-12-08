@@ -593,7 +593,7 @@
     touch-action: none;
   }
   .lb-stage img {
-    max-width: 100%; max-height: 100%;
+    max-width: none; max-height: none;
     transform-origin: center center;
     will-change: transform;
     user-select: none; -webkit-user-select: none; -webkit-user-drag: none;
@@ -1217,14 +1217,24 @@
   var lbImg = document.getElementById('lbImg');
   var lbTitle = document.getElementById('lbTitle');
   var lbS = 1, lbX = 0, lbY = 0, lbDrag = null, lbTapX = 0, lbTapY = 0, lbLastTap = 0;
+  var lbBase = { w: 0, h: 0 };
 
+  function lbFit() {
+    var iw = lbImg.naturalWidth || 1, ih = lbImg.naturalHeight || 1;
+    var sw = lbStage.clientWidth || 1, sh = lbStage.clientHeight || 1;
+    var s = Math.min(sw / iw, sh / ih, 1.5);
+    lbBase.w = Math.round(iw * s);
+    lbBase.h = Math.round(ih * s);
+    lbImg.style.width = lbBase.w + 'px';
+    lbImg.style.height = lbBase.h + 'px';
+  }
   function lbCenter() {
     var r = lbStage.getBoundingClientRect();
     return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
   }
   function lbApply() {
     var sw = lbStage.clientWidth, sh = lbStage.clientHeight;
-    var iw = lbImg.offsetWidth * lbS, ih = lbImg.offsetHeight * lbS;
+    var iw = lbBase.w * lbS, ih = lbBase.h * lbS;
     var mx = Math.max(0, (iw - sw) / 2), my = Math.max(0, (ih - sh) / 2);
     if (lbX > mx) lbX = mx; if (lbX < -mx) lbX = -mx;
     if (lbY > my) lbY = my; if (lbY < -my) lbY = -my;
@@ -1246,10 +1256,12 @@
   function lbOpen(src, title) {
     lbTitle.textContent = title || '';
     lbImg.alt = title || '';
-    lbImg.src = src;
     lbS = 1; lbX = 0; lbY = 0; lbDrag = null; lbLastTap = 0;
     lbEl.classList.add('on');
     document.body.classList.add('lb-open');
+    lbImg.onload = function () { lbFit(); lbApply(); };
+    lbImg.src = src;
+    if (lbImg.complete && lbImg.naturalWidth) { lbFit(); }
     lbApply();
   }
   function lbClose() {
@@ -1284,6 +1296,11 @@
     e.preventDefault();
     lbSetScale(lbS * (e.deltaY < 0 ? 1.15 : 1 / 1.15), e.clientX, e.clientY);
   }, { passive: false });
+
+  window.addEventListener('resize', function () {
+    if (!lbEl.classList.contains('on')) return;
+    lbFit(); lbApply();
+  });
 
   document.addEventListener('keydown', function (e) {
     if (lbEl.classList.contains('on')) {
