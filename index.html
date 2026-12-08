@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>일본 골프 여행 체크리스트</title>
+<style>
+  :root {
+    --bg: #F6F3EB;
+    --surface: #FFFDF8;
+    --surface-2: #EFEAE0;
+    --ink: #1C2520;
+    --ink-muted: #5C6860;
+    --accent: #1B4D3E;
+    --accent-soft: #E3EDE8;
+    --gold: #B68D40;
+    --gold-soft: #F7EFE0;
+    --border: rgba(28, 37, 32, 0.12);
+    --danger: #B43C3C;
+    --shadow: 0 2px 10px rgba(27, 77, 62, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111815;
+      --surface: #1A231E;
+      --surface-2: #222E28;
+      --ink: #EAE6DC;
+      --ink-muted: #9BA89F;
+      --accent: #4E9F7E;
+      --accent-soft: rgba(78, 159, 126, 0.16);
+      --gold: #D4AF37;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --border: rgba(234, 230, 220, 0.12);
+      --danger: #E06C6C;
+      --shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  .wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 16px 16px calc(36px + env(safe-area-inset-bottom));
+  }
+
+  /* Header / Scorecard Banner */
+  .hero {
+    background: linear-gradient(135deg, #163E32 0%, #245C4B 100%);
+    color: #FAF8F2;
+    border-radius: 18px;
+    padding: 20px 20px 18px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    padding: 4px 10px;
+    border-radius: 999px;
+    color: #F4E7C5;
+  }
+  .dday {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 13px;
+    background: #B68D40;
+    color: #FFFDF8;
+    padding: 4px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .hero h1 {
+    font-family: 'Hahmlet', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin: 10px 0 4px;
+    letter-spacing: -0.02em;
+  }
+  .hero-sub {
+    font-size: 13px;
+    color: rgba(250, 248, 242, 0.84);
+    margin: 0 0 14px;
+  }
+
+  .progress-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .progress-track {
+    flex: 1;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #E2C07D, #F5DEAA);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+  .progress-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    color: #F5DEAA;
+    white-space: nowrap;
+  }
+
+  .hero-flag {
+    position: absolute;
+    right: -8px;
+    bottom: -10px;
+    opacity: 0.12;
+    pointer-events: none;
+  }
+
+  /* Filter tabs */
+  .tabs-strip {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 2px 2px 10px;
+    margin-bottom: 6px;
+    scrollbar-width: none;
+  }
+  .tabs-strip::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-muted);
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  .tab-btn.active {
+    background: var(--accent);
+    color: #FFFDF8;
+    border-color: var(--accent);
+  }
+
+  /* Grid layout for wide screens */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 780px) {
+    .main-grid {
+      grid-template-columns: 1.45fr 1fr;
+      align-items: start;
+    }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+  }
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 8px;
+  }
+  .sec-title {
+    font-family: 'Hahmlet', serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .sec-count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-muted);
+    background: var(--surface-2);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  /* Checklist items */
+  .item-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .item {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 11px 12px;
+    border-radius: 12px;
+    background: var(--bg);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+    user-select: none;
+  }
+  .item:active { transform: scale(0.992); }
+  .item.done {
+    opacity: 0.62;
+    background: var(--surface-2);
+  }
+  .item-box {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    border: 2px solid var(--accent);
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: grid;
+    place-items: center;
+    background: var(--surface);
+    transition: all 0.15s ease;
+  }
+  .item.done .item-box {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .item-box svg {
+    width: 14px;
+    height: 14px;
+    stroke: #FFFDF8;
+    stroke-width: 2.6;
+    fill: none;
+    opacity: 0;
+    transform: scale(0.7);
+    transition: all 0.15s ease;
+  }
+  .item.done .item-box svg {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .item-body {
+    flex: 1;
+    min-width: 0;
+  }
+  .item-label {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+  .item.done .item-label {
+    text-decoration: line-through;
+  }
+  .item-note {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+  .tag-warn {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: var(--gold-soft);
+    color: var(--gold);
+    margin-left: 4px;
+  }
+  .del-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    font-size: 16px;
+    line-height: 1;
+    padding: 2px 6px;
+    cursor: pointer;
+    border-radius: 6px;
+  }
+  .del-btn:hover { color: var(--danger); }
+
+  /* Add custom item */
+  .add-form {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .add-input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+  }
+  .add-btn {
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: none;
+    background: var(--accent);
+    color: #FFFDF8;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  /* Itinerary / Booking Summary Card */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .day-box {
+    border-left: 3px solid var(--gold);
+    padding: 6px 0 6px 12px;
+  }
+  .day-box.open-slot {
+    border-left-color: var(--danger);
+  }
+  .day-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .day-box.open-slot .day-date { color: var(--danger); }
+  .day-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 2px 0;
+  }
+  .day-meta {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+
+  .weather-tip {
+    margin-top: 12px;
+    padding: 11px 13px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    font-size: 12.5px;
+    color: var(--ink);
+  }
+  .weather-tip strong { color: var(--accent); }
+
+  /* Action bar & prompt links */
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .action-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex: 1 1 160px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: var(--gold-soft);
+    color: var(--ink);
+    border: 1px solid rgba(182, 141, 64, 0.35);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-align: center;
+  }
+  .action-link.primary {
+    background: var(--accent);
+    color: #FFFDF8;
+    border-color: var(--accent);
+  }
+
+  .footer-tools {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .reset-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-muted);
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .reset-confirm {
+    display: none;
+    align-items: center;
+    gap: 6px;
+  }
+  .reset-confirm.show { display: inline-flex; }
+  .btn-yes {
+    border: none;
+    background: var(--danger);
+    color: #fff;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .btn-no {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .cat-block { margin-bottom: 14px; }
+  .cat-block.hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <svg class="hero-flag" width="130" height="130" viewBox="0 0 120 120" fill="none">
+      <ellipse cx="60" cy="102" rx="44" ry="8" fill="currentColor"/>
+      <rect x="58" y="20" width="4" height="80" rx="2" fill="currentColor"/>
+      <path d="M62 22 L100 35 L62 48 Z" fill="currentColor"/>
+      <circle cx="38" cy="96" r="6" fill="currentColor"/>
+    </svg>
+    <div class="hero-top">
+      <span class="hero-badge">KUMAMOTO · KIRISHIMA 2026</span>
+      <span class="dday" id="ddayBadge">D-13</span>
+    </div>
+    <h1>일본 골프 여행 체크리스트</h1>
+    <p class="hero-sub">2026.12.20(일) – 12.23(수) · 강창규 · 안재명 · 박영준 · 김재학 (4인)</p>
+    <div class="progress-row">
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-text" id="progressText">0 / 0</div>
+    </div>
+  </header>
+
+  <nav class="tabs-strip" id="filterTabs">
+    <button class="tab-btn active" data-cat="all">전체</button>
+    <button class="tab-btn" data-cat="todo">미완료만</button>
+    <button class="tab-btn" data-cat="admin">예약·행정</button>
+    <button class="tab-btn" data-cat="golf">골프 장비</button>
+    <button class="tab-btn" data-cat="wear">방한·의류</button>
+    <button class="tab-btn" data-cat="pack">결제·전자·약</button>
+  </nav>
+
+  <div class="main-grid">
+    <div class="left-col">
+      <section class="card cat-block" data-category="admin">
+        <div class="sec-head">
+          <h2 class="sec-title">📋 출발 전 예약·행정</h2>
+          <span class="sec-count" id="count-admin">0/0</span>
+        </div>
+        <div class="item-list" id="list-admin"></div>
+      </section>
+
+      <section class="card cat-block" data-category="golf">
+        <div class="sec-head">
+          <h2 class="sec-title">🏌️ 골프 장비·소모품</h2>
+          <span class="sec-count" id="count-golf">0/0</span>
+        </div>
+        <div class="item-list" id="list-golf"></div>
+      </section>
+
+      <section class="card cat-block" data-category="wear">
+        <div class="sec-head">
+          <h2 class="sec-title">🧥 12월 방한 골프웨어</h2>
+          <span class="sec-count" id="count-wear">0/0</span>
+        </div>
+        <div class="item-list" id="list-wear"></div>
+      </section>
+
+      <section class="card cat-block" data-category="pack">
+        <div class="sec-head">
+          <h2 class="sec-title">💳 결제·전자기기·상비약</h2>
+          <span class="sec-count" id="count-pack">0/0</span>
+        </div>
+        <div class="item-list" id="list-pack"></div>
+      </section>
+
+      <section class="card cat-block" data-category="custom">
+        <div class="sec-head">
+          <h2 class="sec-title">✏️ 내가 추가한 준비물</h2>
+          <span class="sec-count" id="count-custom">0/0</span>
+        </div>
+        <div class="item-list" id="list-custom"></div>
+        <form class="add-form" id="addForm">
+          <input class="add-input" id="customInput" type="text" placeholder="추가할 준비물 입력 (예: 여분 스파이크)" maxlength="80">
+          <button class="add-btn" type="submit">추가</button>
+        </form>
+      </section>
+    </div>
+
+    <aside class="right-col">
+      <section class="card">
+        <div class="sec-head">
+          <h2 class="sec-title">🗓️ 확정 일정 · 예약 메모</h2>
+        </div>
+        <div class="timeline">
+          <div class="day-box">
+            <div class="day-date">12.20 (일) · 도착 &amp; 렌터카</div>
+            <div class="day-title">구마모토 공항 (ZE967)</div>
+            <div class="day-meta">14:00 스즈키 렌터카 8인승 미니밴 인수 · 현지 28,850엔 (12/13까지 무료취소)</div>
+          </div>
+          <div class="day-box open-slot">
+            <div class="day-date">12.21 (월) · 가고시마 라운딩 (미정)</div>
+            <div class="day-title">골프장 &amp; 20~21일 숙소 확정 필요</div>
+            <div class="day-meta">후보: 체리시사이드·가모·기이레·기리시마·공항36 (일몰 17:18 → 11시 이전 티업 권장)</div>
+          </div>
+          <div class="day-box">
+            <div class="day-date">12.22 (화) · 08:14 티오프</div>
+            <div class="day-title">가고시마 공항 36 CC (요코가와 OUT)</div>
+            <div class="day-meta">예약 #20261105-B-018231 · 셀프/2인승 카트 · 식사권 1,100엔 포함</div>
+            <div class="day-meta">숙소: ITO-STAY 아소구마모토공항 (#1798456652 · 16,341엔)</div>
+          </div>
+          <div class="day-box">
+            <div class="day-date">12.23 (수) · 07:30 티오프 &amp; 귀국</div>
+            <div class="day-title">아소 오쓰 GC (IN) → 13:30 렌터카 반납</div>
+            <div class="day-meta">예약 #20261104-B-003183 · 스루플레이 6,990엔 (락커·목욕 440엔 별도)</div>
+          </div>
+        </div>
+
+        <div class="weather-tip">
+          <strong>🌤️ 12월 하순 날씨 대비:</strong> 기리시마·아소 골프장 지대는 아침 <strong>3~5°C</strong>, 낮 <strong>12~15°C</strong>로 시내보다 2~4°C 더 춥고 바람이 불어요. 07:30~08:14 티오프에 <strong>핫팩·방풍 아우터·귀달이 모자</strong>를 꼭 챙기세요.
+        </div>
+
+        <div class="actions">
+          <a class="action-link primary" href="prompt:일본 골프 여행 체크리스트에서 12월 21일 골프장 예약 진행해줘">🏌️ 12/21 골프장 예약하기</a>
+          <a class="action-link" href="prompt:일본 골프 여행 체크리스트에서 빠진 준비물이나 일정 점검해줘">✅ 준비 상태 점검받기</a>
+        </div>
+
+        <div class="footer-tools">
+          <span>체크 상태는 자동 저장됩니다</span>
+          <div>
+            <button class="reset-btn" id="resetTrigger" type="button">체크 초기화</button>
+            <span class="reset-confirm" id="resetConfirm">
+              <span>모두 해제할까요?</span>
+              <button class="btn-yes" id="resetYes" type="button">해제</button>
+              <button class="btn-no" id="resetNo" type="button">취소</button>
+            </span>
+          </div>
+        </div>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<script>
+(function() {
+  const ITEMS = [
+    // admin
+    { id: 'res_golf_21', cat: 'admin', label: '12/21(월) 가고시마 골프장 확정·예약', note: '동지 전날 일몰 17:18 → 11시 이전 티업 권장', warn: '미정' },
+    { id: 'res_hotel_20', cat: 'admin', label: '12/20~21(2박) 숙소 예약 확인', note: '22일 ITO-STAY는 확정 (#1798456652)', warn: '확인 필요' },
+    { id: 'res_flight', cat: 'admin', label: '항공권(ZE967) E-티켓 · 골프백 위탁수하물 규정', note: '이스타항공 위탁 무게·개수 사전 확인' },
+    { id: 'res_idp', cat: 'admin', label: '국제운전면허증 & 한국 운전면허증 & 여권', note: '운전자 전원 지참 (스즈키 렌터카 14:00 인수)', warn: '필수' },
+    { id: 'res_vjw', cat: 'admin', label: '비짓재팬웹(Visit Japan Web) 입국·세관 QR', note: '출발 6시간 전까지 등록 완료' },
+    { id: 'res_roaming', cat: 'admin', label: '일본 데이터 로밍 / eSIM 개통', note: '구글맵·파파고·렌터카 내비 대비' },
+    { id: 'res_ins', cat: 'admin', label: '해외여행자보험 (골프 배상·휴대품 포함)', note: '동반 4인 모두 가입 확인' },
+
+    // golf
+    { id: 'golf_bag', cat: 'golf', label: '캐디백 + 항공커버(패딩) + 네임택', note: '우드 헤드 보호·하드케이스 또는 타월 보강' },
+    { id: 'golf_clubs', cat: 'golf', label: '클럽 14개 점검 & 드라이버 렌치', note: '드라이버·우드·유틸·아이언·웨지·퍼터' },
+    { id: 'golf_balls', cat: 'golf', label: '골프공 2더즌 이상 (3일 54홀 기준)', note: '여유분 넉넉히 + 유성펜 마킹' },
+    { id: 'golf_tees', cat: 'golf', label: '티(롱·숏) · 볼마커 · 디보트 수리기', note: '파우치에 한꺼번에 챙기기' },
+    { id: 'golf_shoes', cat: 'golf', label: '골프화 & 신발 주머니', note: '스파이크 마모 상태 확인' },
+    { id: 'golf_gloves', cat: 'golf', label: '골프 장갑 3~4장 (양손 방한장갑 포함)', note: '아침 이슬·겨울 바람 대비 여분' },
+    { id: 'golf_range', cat: 'golf', label: '거리측정기 (완충 & 여분 배터리)', note: '셀프 라운딩 3일 모두 필수!' },
+    { id: 'golf_pouch', cat: 'golf', label: '카트백 · 보온 텀블러 · 작은 수건', note: '따뜻한 물/차 담아 라운딩' },
+
+    // wear
+    { id: 'wear_outer', cat: 'wear', label: '방풍·발수 아우터 & 경량 패딩 조끼', note: '12/22(08:14)·12/23(07:30) 새벽 티오프 대비' },
+    { id: 'wear_inner', cat: 'wear', label: '기모 이너웨어 · 발열 내의 3~4벌', note: '고지대 아침 3~5°C 체감 대비' },
+    { id: 'wear_pants', cat: 'wear', label: '방풍·기모 골프 바지 3벌 & 벨트', note: '바람 막아주는 원단 추천' },
+    { id: 'wear_cap', cat: 'wear', label: '모자 / 귀달이 캡 · 넥워머', note: '선글라스도 함께 챙기기' },
+    { id: 'wear_hotpack', cat: 'wear', label: '붙이는 핫팩 & 흔드는 손난로 넉넉히', note: '위탁수하물(캐디백/캐리어)에 넣기', warn: '필수' },
+    { id: 'wear_rain', cat: 'wear', label: '방수 레인웨어(우비) & 접이식 우산', note: '겨울 규슈 산간 소나기 대비' },
+    { id: 'wear_casual', cat: 'wear', label: '라운딩 후 편한 사복 · 온천용 속옷/양말', note: '골프장 대욕장/온천 이용 후 갈아입을 옷' },
+
+    // pack
+    { id: 'pay_yen', cat: 'pack', label: '엔화 현금 준비', note: '렌터카 28,850엔 + 아소 오쓰 락커/목욕 440엔·주차·식대' },
+    { id: 'pay_cards', cat: 'pack', label: '해외결제 카드 2장 이상 (VISA/Master)', note: '트래블로그/트래블월렛 + 예비 신용카드' },
+    { id: 'tech_adaptor', cat: 'pack', label: '일본 110V 돼지코 어댑터 (1~2개)', note: '멀티탭 하나 챙기면 4인 충전 편리' },
+    { id: 'tech_battery', cat: 'pack', label: '보조배터리 (기내 수하물!) & 케이블', note: '위탁수하물 반입 금지 — 꼭 백팩/기내가방에!' },
+    { id: 'med_basic', cat: 'pack', label: '상비약 (진통제·소화제·감기약·파스·밴드)', note: '연속 3일 라운딩 근육통 대비 파스' },
+    { id: 'care_skin', cat: 'pack', label: '선크림 · 립밤 · 핸드크림', note: '겨울 자외선 & 건조한 바람 대비' },
+    { id: 'care_wash', cat: 'pack', label: '세면도구 · 면도기 · 지퍼백/비닐봉투', note: '젖은 수건·양말 분리 보관용' }
+  ];
+
+  const KEY_PREFIX = 'golf_item_';
+  const CUSTOM_LIST_KEY = 'golf_custom_items';
+  const CUSTOM_DONE_PREFIX = 'golf_custom_done_';
+
+  let activeFilter = sessionStorage.getItem('golf_active_filter') || 'all';
+
+  function getCustomItems() {
+    try {
+      const raw = localStorage.getItem(CUSTOM_LIST_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+  function saveCustomItems(list) {
+    localStorage.setItem(CUSTOM_LIST_KEY, JSON.stringify(list));
+  }
+  function isDone(id, isCustom) {
+    const key = (isCustom ? CUSTOM_DONE_PREFIX : KEY_PREFIX) + id;
+    return localStorage.getItem(key) === '1';
+  }
+  function setDone(id, isCustom, val) {
+    const key = (isCustom ? CUSTOM_DONE_PREFIX : KEY_PREFIX) + id;
+    if (val) localStorage.setItem(key, '1');
+    else localStorage.removeItem(key);
+  }
+
+  function updateDday() {
+    const target = new Date('2026-12-20T00:00:00+09:00');
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const start = new Date(target.getFullYear(), target.getMonth(), target.getDate());
+    const diff = Math.round((start - today) / 86400000);
+    const el = document.getElementById('ddayBadge');
+    if (diff > 0) el.textContent = 'D-' + diff;
+    else if (diff === 0) el.textContent = 'D-DAY';
+    else el.textContent = 'D+' + Math.abs(diff);
+  }
+
+  function render() {
+    const cats = ['admin', 'golf', 'wear', 'pack'];
+    let totalAll = 0;
+    let doneAll = 0;
+
+    cats.forEach(cat => {
+      const container = document.getElementById('list-' + cat);
+      container.innerHTML = '';
+      const catItems = ITEMS.filter(x => x.cat === cat);
+      let catDone = 0;
+      let visibleCount = 0;
+
+      catItems.forEach(item => {
+        const checked = isDone(item.id, false);
+        totalAll++;
+        if (checked) { doneAll++; catDone++; }
+        if (activeFilter === 'todo' && checked) return;
+        visibleCount++;
+        container.appendChild(createRow(item, checked, false));
+      });
+
+      document.getElementById('count-' + cat).textContent = catDone + '/' + catItems.length;
+      const block = container.closest('.cat-block');
+      const showByTab = activeFilter === 'all' || activeFilter === 'todo' || activeFilter === cat;
+      const showByTodo = !(activeFilter === 'todo' && visibleCount === 0);
+      block.classList.toggle('hidden', !(showByTab && showByTodo));
+    });
+
+    // Custom items
+    const customContainer = document.getElementById('list-custom');
+    customContainer.innerHTML = '';
+    const customs = getCustomItems();
+    let customDone = 0;
+    let customVisible = 0;
+    customs.forEach(item => {
+      const checked = isDone(item.id, true);
+      totalAll++;
+      if (checked) { doneAll++; customDone++; }
+      if (activeFilter === 'todo' && checked) return;
+      customVisible++;
+      customContainer.appendChild(createRow(item, checked, true));
+    });
+    document.getElementById('count-custom').textContent = customDone + '/' + customs.length;
+    const customBlock = customContainer.closest('.cat-block');
+    const showCustom = activeFilter === 'all' || (activeFilter === 'todo' && customVisible > 0);
+    customBlock.classList.toggle('hidden', !showCustom);
+
+    const pct = totalAll ? Math.round((doneAll / totalAll) * 100) : 0;
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressText').textContent = doneAll + ' / ' + totalAll + ' (' + pct + '%)';
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.cat === activeFilter);
+    });
+  }
+
+  function createRow(item, checked, isCustom) {
+    const row = document.createElement('div');
+    row.className = 'item' + (checked ? ' done' : '');
+
+    const box = document.createElement('div');
+    box.className = 'item-box';
+    box.innerHTML = '<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>';
+
+    const body = document.createElement('div');
+    body.className = 'item-body';
+
+    const label = document.createElement('div');
+    label.className = 'item-label';
+    label.textContent = item.label;
+    if (item.warn) {
+      const tag = document.createElement('span');
+      tag.className = 'tag-warn';
+      tag.textContent = item.warn;
+      label.appendChild(tag);
+    }
+    body.appendChild(label);
+
+    if (item.note) {
+      const note = document.createElement('div');
+      note.className = 'item-note';
+      note.textContent = item.note;
+      body.appendChild(note);
+    }
+
+    row.appendChild(box);
+    row.appendChild(body);
+
+    if (isCustom) {
+      const del = document.createElement('button');
+      del.className = 'del-btn';
+      del.type = 'button';
+      del.textContent = '×';
+      del.title = '삭제';
+      del.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const next = getCustomItems().filter(x => x.id !== item.id);
+        saveCustomItems(next);
+        localStorage.removeItem(CUSTOM_DONE_PREFIX + item.id);
+        render();
+      });
+      row.appendChild(del);
+    }
+
+    row.addEventListener('click', () => {
+      const next = !isDone(item.id, isCustom);
+      setDone(item.id, isCustom, next);
+      render();
+    });
+
+    return row;
+  }
+
+  document.getElementById('filterTabs').addEventListener('click', (e) => {
+    const btn = e.target.closest('.tab-btn');
+    if (!btn) return;
+    activeFilter = btn.dataset.cat;
+    sessionStorage.setItem('golf_active_filter', activeFilter);
+    render();
+  });
+
+  document.getElementById('addForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const input = document.getElementById('customInput');
+    const text = input.value.trim();
+    if (!text) return;
+    const list = getCustomItems();
+    list.push({ id: 'c_' + Date.now(), label: text });
+    saveCustomItems(list);
+    input.value = '';
+    render();
+  });
+
+  const resetTrigger = document.getElementById('resetTrigger');
+  const resetConfirm = document.getElementById('resetConfirm');
+  resetTrigger.addEventListener('click', () => {
+    resetTrigger.style.display = 'none';
+    resetConfirm.classList.add('show');
+  });
+  document.getElementById('resetNo').addEventListener('click', () => {
+    resetConfirm.classList.remove('show');
+    resetTrigger.style.display = '';
+  });
+  document.getElementById('resetYes').addEventListener('click', () => {
+    ITEMS.forEach(item => localStorage.removeItem(KEY_PREFIX + item.id));
+    getCustomItems().forEach(item => localStorage.removeItem(CUSTOM_DONE_PREFIX + item.id));
+    resetConfirm.classList.remove('show');
+    resetTrigger.style.display = '';
+    render();
+  });
+
+  updateDday();
+  render();
+})();
+</script>
+</body>
+</html>
