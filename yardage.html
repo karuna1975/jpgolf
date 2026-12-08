@@ -496,6 +496,7 @@
     padding: 10px 0 9px;
     border-top: 1px dashed var(--line-soft);
     align-items: start;
+    scroll-margin-top: 66px;
   }
   .hole:first-of-type { border-top: 0; }
   .hole .num {
@@ -527,6 +528,31 @@
     word-break: keep-all;
   }
   .hnote b { color: var(--ink); font-weight: 600; }
+
+  .jump {
+    display: flex; align-items: center; gap: 4px;
+    overflow-x: auto;
+    padding: 8px 0 1px;
+    scrollbar-width: none;
+  }
+  .jump::-webkit-scrollbar { display: none; }
+  .jump button {
+    flex: 0 0 auto;
+    min-width: 28px; height: 27px;
+    padding: 0 5px;
+    border: 1px solid var(--line);
+    background: var(--paper-2);
+    color: var(--ink);
+    border-radius: 7px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .jump button.d { border-color: rgba(168, 123, 34, 0.55); color: var(--gold); }
+  .jump button.n { border-color: rgba(196, 106, 24, 0.5); color: var(--amber); }
+  .jump button:active { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .jump-sep { flex: 0 0 1px; align-self: stretch; background: var(--line); margin: 2px 3px; }
 
   /* ── 홀 코스 도면 ───────────────────── */
   .hlay {
@@ -1128,6 +1154,17 @@
     var html = '<div class="nt-head"><h3 class="nt-title">홀별 공략 메모</h3>' +
       '<div class="nt-src">' + esc(c.noteSrc) + '<br>' + disp(totalOf(c, ti, gi)).toLocaleString('en-US') + ' ' + unitShort() + ' 기준</div></div>';
 
+    html += '<div class="jump" aria-label="홀 바로가기">';
+    c.sections.forEach(function (sec, si) {
+      if (si) html += '<span class="jump-sep"></span>';
+      sec.holes.forEach(function (n) {
+        var jc = c.dracon.indexOf(n) >= 0 ? 'd' : (c.nearpin.indexOf(n) >= 0 ? 'n' : '');
+        html += '<button type="button" class="' + jc + '" data-jump="' + c.id + '-' + n + '" ' +
+          'aria-label="' + n + '번홀으로 이동">' + n + '</button>';
+      });
+    });
+    html += '</div>';
+
     c.sections.forEach(function (sec) {
       html += '<div class="nt-sec">' + sec.label + ' · ' + esc(sec.sub) + '</div>';
       sec.holes.forEach(function (n) {
@@ -1136,7 +1173,7 @@
         var tags = '';
         if (c.dracon.indexOf(n) >= 0) tags += '<span class="tag d">드라콘</span>';
         if (c.nearpin.indexOf(n) >= 0) tags += '<span class="tag n">니어핀</span>';
-        html += '<div class="hole' + (h.h <= 3 ? ' tough' : '') + '">' +
+        html += '<div class="hole' + (h.h <= 3 ? ' tough' : '') + '" id="h-' + c.id + '-' + n + '">' +
           '<div class="num">' + n + '</div>' +
           '<div class="hmeta"><span class="par">PAR ' + h.par + '</span><span>HDCP ' + h.h + '</span>' + tags + '</div>' +
           '<div class="hdist"><b>' + nf(disp(yd)) + '</b><span class="u">' + unitShort() + '</span>' +
@@ -1327,6 +1364,13 @@
     }
     var fig = (e.target.closest) ? e.target.closest('.hlay') : null;
     if (fig) { lbOpen(fig.getAttribute('data-lb-src'), fig.getAttribute('data-lb-title')); return; }
+
+    var jb = (e.target.closest) ? e.target.closest('[data-jump]') : null;
+    if (jb) {
+      var target = document.getElementById('h-' + jb.getAttribute('data-jump'));
+      if (target && target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
 
     var t = e.target.closest ? e.target.closest('button, a') : null;
     if (!t) return;
