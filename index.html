@@ -170,6 +170,38 @@
     border-color: var(--accent);
   }
 
+  /* Yardage book link */
+  .yardage-banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 12px;
+    padding: 12px 15px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #FFF9EC 0%, #F7EEDC 100%);
+    border: 1px solid rgba(182, 141, 64, 0.4);
+    box-shadow: var(--shadow);
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .yardage-banner .yb-ico {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: #1B4D3E;
+    display: grid;
+    place-items: center;
+    font-size: 17px;
+  }
+  .yardage-banner .yb-txt { min-width: 0; flex: 1; }
+  .yardage-banner .yb-title { display: block; font-size: 14px; font-weight: 700; }
+  .yardage-banner .yb-sub { display: block; font-size: 11.5px; color: var(--ink-muted); margin-top: 1px; line-height: 1.4; }
+  .yardage-banner .yb-go { font-size: 18px; color: var(--gold); flex-shrink: 0; }
+  @media (prefers-color-scheme: dark) {
+    .yardage-banner { background: linear-gradient(135deg, #221E14 0%, #1C231D 100%); border-color: rgba(212, 175, 55, 0.4); }
+  }
+
   /* Grid layout for wide screens */
   .main-grid {
     display: grid;
@@ -489,6 +521,15 @@
     <button class="tab-btn" data-cat="pack">결제·전자·약</button>
   </nav>
 
+  <a class="yardage-banner" href="yardage.html">
+    <span class="yb-ico">📏</span>
+    <span class="yb-txt">
+      <span class="yb-title">3개 골프장 야디지북</span>
+      <span class="yb-sub">미조베 · 공항36 요코가와 · 아소 오쓰 — 홀별 거리·공략·스코어 기록</span>
+    </span>
+    <span class="yb-go">›</span>
+  </a>
+
   <div class="main-grid">
     <div class="left-col">
       <section class="card cat-block" data-category="admin">
@@ -573,6 +614,7 @@
 
         <div class="actions">
           <a class="action-link primary" href="prompt:일본 골프 여행 체크리스트에서 빠진 준비물이나 일정 점검해줘">✅ 전체 준비·일정 점검받기</a>
+          <a class="action-link" href="yardage.html">📏 3개 골프장 야디지북</a>
         </div>
 
         <div class="footer-tools">

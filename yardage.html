@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#12402F">
+<title>일본 골프 야디지북</title>
+<style>
+  :root {
+    --bg: #EDE7D8;
+    --paper: #FCF8EE;
+    --paper-2: #F3ECDB;
+    --ink: #16231C;
+    --muted: #5E6A61;
+    --green: #12402F;
+    --green-2: #1C5C44;
+    --head-bg: #12402F;
+    --head-ink: #F3E9D3;
+    --gold: #A87B22;
+    --amber: #C46A18;
+    --line: rgba(22, 35, 28, 0.14);
+    --line-soft: rgba(22, 35, 28, 0.08);
+    --tough: rgba(168, 123, 34, 0.11);
+    --shadow: 0 2px 10px rgba(18, 64, 47, 0.08);
+    --shadow-lift: 0 10px 28px rgba(9, 28, 22, 0.24);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0C1210;
+      --paper: #141C18;
+      --paper-2: #1B2620;
+      --ink: #EDE7D8;
+      --muted: #9AA79E;
+      --green: #57A882;
+      --green-2: #2E6B52;
+      --head-bg: #1D5C45;
+      --head-ink: #F3E9D3;
+      --gold: #E3BB5C;
+      --amber: #E8A45B;
+      --line: rgba(237, 231, 216, 0.15);
+      --line-soft: rgba(237, 231, 216, 0.08);
+      --tough: rgba(227, 187, 92, 0.10);
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+      --shadow-lift: 0 10px 28px rgba(0, 0, 0, 0.5);
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  body { padding-bottom: env(safe-area-inset-bottom); }
+
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: calc(12px + env(safe-area-inset-top)) 12px calc(44px + env(safe-area-inset-bottom));
+  }
+
+  /* ── 표지 ───────────────────────────── */
+  .cover {
+    position: relative;
+    border-radius: 20px;
+    padding: 19px 20px 17px;
+    color: #F7F1DF;
+    background:
+      radial-gradient(130% 150% at 88% -20%, #2C6E52 0%, #134231 52%, #0A2A20 100%);
+    box-shadow: var(--shadow-lift);
+    overflow: hidden;
+    margin-bottom: 6px;
+  }
+  .cover::after {
+    content: "";
+    position: absolute; inset: 7px;
+    border: 1px solid rgba(226, 192, 125, 0.26);
+    border-radius: 14px;
+    pointer-events: none;
+  }
+  .cover .flag {
+    position: absolute; right: 8px; bottom: -14px;
+    opacity: 0.13; pointer-events: none;
+  }
+  .cover-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px; letter-spacing: 0.14em;
+    color: rgba(247, 241, 223, 0.72);
+  }
+  .cover-top .dd {
+    letter-spacing: 0.04em;
+    font-weight: 700;
+    color: #0F2A21;
+    background: linear-gradient(180deg, #EBD08C, #D8B25F);
+    border-radius: 999px;
+    padding: 2px 9px;
+  }
+  .cover h1 {
+    font-family: 'Hahmlet', serif;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 11px 0 0;
+    line-height: 1.25;
+  }
+  .cover-sub {
+    margin: 5px 0 0;
+    font-size: 12.5px;
+    color: rgba(247, 241, 223, 0.78);
+  }
+  .cover-sub b { color: #EBD08C; font-weight: 600; }
+
+  /* ── 코스 탭 ────────────────────────── */
+  .tabs {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding: 10px 1px 11px;
+    scrollbar-width: none;
+    position: sticky;
+    top: 0;
+    z-index: 6;
+    background: linear-gradient(var(--bg) 78%, rgba(0, 0, 0, 0));
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 1px;
+    min-width: 0;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 11px;
+    padding: 7px 12px 6px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.25;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: transform .12s ease, background .15s ease;
+  }
+  .tab span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+  }
+  .tab.on {
+    background: var(--green);
+    border-color: var(--green);
+    color: #F7F1DF;
+    box-shadow: inset 0 2px 0 #D8B25F, var(--shadow);
+  }
+  .tab.on span { color: rgba(247, 241, 223, 0.72); }
+  .tab:active { transform: scale(0.98); }
+
+  /* ── 레이아웃 ───────────────────────── */
+  .grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .col { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+  @media (min-width: 880px) {
+    .grid { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); align-items: start; }
+    .col-left .sticky { position: sticky; top: 62px; }
+  }
+
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 13px 12px 14px;
+    box-shadow: var(--shadow);
+    position: relative;
+    min-width: 0;
+  }
+
+  /* ── 코스 헤더 ──────────────────────── */
+  .ch-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .ch-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .ch-tee {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--head-ink);
+    background: var(--head-bg);
+    border-radius: 7px;
+    padding: 3px 8px;
+    white-space: nowrap;
+  }
+  .ch-name {
+    font-family: 'Hahmlet', serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 3px 0 1px;
+    line-height: 1.3;
+  }
+  .ch-jp {
+    font-size: 11.5px;
+    color: var(--muted);
+    letter-spacing: 0.01em;
+  }
+  .ch-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin: 11px 0 0;
+  }
+  .stat {
+    background: var(--paper-2);
+    border: 1px solid var(--line-soft);
+    border-radius: 10px;
+    padding: 7px 8px;
+    min-width: 0;
+  }
+  .stat dt {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    margin: 0 0 1px;
+  }
+  .stat dd {
+    margin: 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+  .stat dd.sm { font-family: 'Pretendard', sans-serif; font-size: 11.5px; font-weight: 600; }
+
+  .badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+  .tag {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .tag.d { background: rgba(168, 123, 34, 0.16); color: var(--gold); border: 1px solid rgba(168, 123, 34, 0.3); }
+  .tag.n { background: rgba(196, 106, 24, 0.14); color: var(--amber); border: 1px solid rgba(196, 106, 24, 0.28); }
+  .tag.g { background: var(--paper-2); color: var(--muted); border: 1px solid var(--line); font-weight: 600; }
+
+  .ch-notes { list-style: none; margin: 11px 0 0; padding: 0; }
+  .ch-notes li {
+    position: relative;
+    padding: 0 0 0 13px;
+    margin: 0 0 5px;
+    font-size: 12.5px;
+    color: var(--ink);
+    line-height: 1.55;
+    word-break: keep-all;
+  }
+  .ch-notes li::before {
+    content: "";
+    position: absolute; left: 1px; top: 7px;
+    width: 5px; height: 5px;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
+  .ch-notes li strong { color: var(--green); }
+  .ch-notes li.warn strong { color: var(--amber); }
+
+  /* ── 조작부 ─────────────────────────── */
+  .controls { display: flex; flex-direction: column; gap: 9px; margin-top: 13px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .ctl { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .ctl-lb {
+    flex: 0 0 34px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+  }
+  .seg {
+    display: inline-flex;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    overflow: hidden;
+    background: var(--paper-2);
+  }
+  .seg button {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 13px;
+    cursor: pointer;
+  }
+  .seg button.on { background: var(--ink); color: var(--paper); }
+  .chips { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 2px; min-width: 0; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: 0 0 auto;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+  }
+  .chip small {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .chip.on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .chip.on small { color: rgba(255, 255, 255, 0.55); }
+  @media (prefers-color-scheme: dark) { .chip.on small { color: rgba(12, 18, 16, 0.6); } }
+
+  /* ── 스코어카드 ─────────────────────── */
+  .sc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
+  .sc-title {
+    font-family: 'Hahmlet', serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .sc-legend {
+    font-size: 10px;
+    color: var(--muted);
+    text-align: right;
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+  .sc-legend i { font-style: normal; font-weight: 700; color: var(--gold); }
+
+  .nine-cap {
+    display: flex; align-items: baseline; gap: 7px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--head-ink);
+    background: var(--head-bg);
+    border-radius: 8px 8px 0 0;
+    padding: 5px 9px;
+  }
+  .nine-cap .n-sub { font-family: 'Pretendard', sans-serif; font-weight: 500; font-size: 10.5px; color: rgba(243, 233, 211, 0.72); }
+  .nine-cap .n-end { margin-left: auto; font-size: 10.5px; font-weight: 500; color: rgba(243, 233, 211, 0.72); }
+  .nine-cap .n-first { color: #EBD08C; }
+
+  .sc-wrap { overflow-x: auto; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 10px 10px; background: var(--paper); }
+  .sc-wrap + .nine-cap { margin-top: 12px; }
+
+  table.sc {
+    border-collapse: collapse;
+    width: 100%;
+    table-layout: fixed;
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  .sc th, .sc td {
+    border: 1px solid var(--line-soft);
+    text-align: center;
+    padding: 3px 1px;
+    font-size: 11.5px;
+    color: var(--ink);
+  }
+  .sc thead th {
+    background: var(--head-bg);
+    color: var(--head-ink);
+    border-color: rgba(255, 255, 255, 0.1);
+    font-weight: 600;
+    padding: 3px 0;
+  }
+  .sc .lab {
+    width: 37px;
+    background: var(--paper-2);
+    color: var(--muted);
+    font-family: 'Pretendard', sans-serif;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .sc .tot { width: 43px; background: var(--paper-2); font-weight: 700; }
+  .sc thead th.tot { background: #0C2E23; color: #EBD08C; }
+  .sc td.tough { background: var(--tough); }
+  .sc th.hd-tough { background: var(--paper-2); }
+  .sc td.tot.tough { background: var(--paper-2); }
+
+  .th-hole { display: flex; flex-direction: column; align-items: center; gap: 0; line-height: 1.05; }
+  .th-hole b { font-size: 12px; font-weight: 700; }
+  .th-hole .fl { font-style: normal; font-size: 8px; font-weight: 700; letter-spacing: 0.02em; height: 9px; }
+  .th-hole .fl.d { color: #E7BE62; }
+  .th-hole .fl.n { color: #F0A96A; }
+
+  .sc input.cell {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    text-align: center;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    padding: 1px 0;
+    border-radius: 4px;
+    min-width: 0;
+  }
+  .sc input.cell::placeholder { color: var(--line); font-weight: 400; }
+  .sc input.cell:focus { outline: 2px solid var(--gold); outline-offset: -1px; background: var(--paper-2); }
+  .sc tr.myrow td { height: 30px; }
+
+  .sc-sum {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 11px;
+  }
+  .sum-box {
+    background: var(--paper-2);
+    border: 1px solid var(--line-soft);
+    border-radius: 10px;
+    padding: 7px 9px;
+    min-width: 0;
+  }
+  .sum-box .k { font-size: 10px; color: var(--muted); letter-spacing: 0.03em; }
+  .sum-box .v {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .sum-box .d { font-size: 10.5px; color: var(--muted); }
+  .sum-box .d.plus { color: var(--amber); font-weight: 600; }
+  .sum-box .d.minus { color: var(--green); font-weight: 600; }
+  .sum-box.total { background: var(--head-bg); border-color: var(--head-bg); }
+  .sum-box.total .k { color: rgba(243, 233, 211, 0.7); }
+  .sum-box.total .v { color: #F3E9D3; }
+  .sum-box.total .d { color: rgba(243, 233, 211, 0.72); }
+
+  .sc-tools {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--line);
+    font-size: 11px; color: var(--muted); flex-wrap: wrap;
+  }
+  .ghost {
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--muted);
+    border-radius: 7px;
+    padding: 4px 9px;
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+  }
+  .confirm { display: none; align-items: center; gap: 5px; }
+  .confirm.show { display: inline-flex; }
+  .confirm button { border-radius: 6px; font-family: inherit; font-size: 11px; padding: 4px 8px; cursor: pointer; border: 1px solid var(--line); background: var(--paper); color: var(--ink); }
+  .confirm .yes { background: var(--amber); border-color: var(--amber); color: #FFF8EC; font-weight: 600; }
+
+  /* ── 홀별 메모 ──────────────────────── */
+  .nt-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .nt-title { font-family: 'Hahmlet', serif; font-size: 15px; font-weight: 700; margin: 0; }
+  .nt-src { font-size: 10px; color: var(--muted); text-align: right; }
+  .nt-sec {
+    display: flex; align-items: center; gap: 7px;
+    margin: 13px 0 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--gold);
+  }
+  .nt-sec::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  .hole {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    column-gap: 9px;
+    row-gap: 3px;
+    padding: 10px 0 9px;
+    border-top: 1px dashed var(--line-soft);
+    align-items: start;
+  }
+  .hole:first-of-type { border-top: 0; }
+  .hole .num {
+    grid-row: 1 / 3;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    color: var(--ink);
+  }
+  .hole.tough .num { background: transparent; border: 2px solid var(--gold); color: var(--gold); }
+  .hmeta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); }
+  .hmeta .par { font-weight: 700; color: var(--ink); letter-spacing: 0.02em; }
+  .hmeta .tag { font-family: 'Pretendard', sans-serif; font-size: 9.5px; padding: 1px 6px; }
+  .hdist { text-align: right; font-family: 'JetBrains Mono', monospace; line-height: 1.15; }
+  .hdist b { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
+  .hdist .u { font-size: 10px; color: var(--muted); margin-left: 1px; }
+  .hdist small { display: block; font-size: 10px; color: var(--muted); font-weight: 500; }
+  .hnote {
+    grid-column: 2 / 4;
+    margin: 2px 0 0;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--muted);
+    word-break: keep-all;
+  }
+  .hnote b { color: var(--ink); font-weight: 600; }
+
+  /* ── 환산표 ─────────────────────────── */
+  details.conv { margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); padding: 0 12px; }
+  details.conv > summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 10px 0;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+    display: flex; align-items: center; gap: 6px;
+  }
+  details.conv > summary::-webkit-details-marker { display: none; }
+  details.conv > summary::after { content: "＋"; margin-left: auto; color: var(--muted); font-weight: 400; }
+  details.conv[open] > summary::after { content: "－"; }
+  .conv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 5px; padding-bottom: 12px; }
+  .conv-cell {
+    background: var(--paper-2);
+    border-radius: 7px;
+    padding: 5px 7px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    display: flex; justify-content: space-between; gap: 4px;
+  }
+  .conv-cell span:last-child { color: var(--muted); }
+
+  /* ── 푸터 ───────────────────────────── */
+  .foot { margin: 14px 2px 0; font-size: 10.5px; color: var(--muted); line-height: 1.6; }
+  .foot p { margin: 0 0 4px; }
+  .foot a.act {
+    display: inline-flex; align-items: center; gap: 5px;
+    margin-top: 8px;
+    padding: 8px 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(168, 123, 34, 0.35);
+    background: rgba(168, 123, 34, 0.10);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .back {
+    display: inline-flex; align-items: center; gap: 5px;
+    margin: 0 0 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: none;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← 여행 체크리스트</a>
+
+  <header class="cover">
+    <svg class="flag" width="150" height="150" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+      <ellipse cx="58" cy="104" rx="46" ry="7" fill="#F7F1DF"/>
+      <rect x="56" y="16" width="3.5" height="88" rx="1.8" fill="#F7F1DF"/>
+      <path d="M59.5 18 L104 32 L59.5 46 Z" fill="#F7F1DF"/>
+      <circle cx="34" cy="100" r="5" fill="#F7F1DF"/>
+      <circle cx="56" cy="16" r="3" fill="#EBD08C"/>
+    </svg>
+    <div class="cover-top">
+      <span>JAPAN GOLF 2026</span>
+      <span class="dd" id="dday">D-13</span>
+    </div>
+    <h1>일본 골프 야디지북</h1>
+    <p class="cover-sub">구마모토 · 가고시마 <b>3라운드</b> · 12.21–12.23 · 4인</p>
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="코스 선택"></nav>
+
+  <main class="grid">
+    <div class="col col-left">
+      <section class="card" id="courseCard" aria-live="polite"></section>
+      <div class="sticky">
+        <section class="card" id="scorecard"></section>
+      </div>
+    </div>
+    <div class="col col-right">
+      <section class="card" id="notesCard"></section>
+      <details class="conv" id="conv">
+        <summary>야드 ↔ 미터 빠른 환산표</summary>
+        <div class="conv-grid" id="convGrid"></div>
+      </details>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p>거리·파·핸디캡은 각 골프장 공식 야디지 기준(미조베 CC 공식 홈페이지 · 가고시마 공항36CC 공식 · 아소 오쓰 GC/아코디아 공식). 환산 1 yd = 0.9144 m, 미터는 반올림.</p>
+    <p>전략 메모 중 미조베·아소 오쓰는 각 코스 가이드의 홀 설명을 요약했고, 요코가와는 거리·핸디캡 기준으로 정리했습니다. 현장 핀 위치·바람에 맞춰 조정하세요.</p>
+    <a class="act" href="index.html">✅ 여행 체크리스트로 돌아가기</a>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var M = 0.9144;
+
+  var COURSES = [
+    {
+      id: 'mizobe',
+      tab: '12/21 미조베',
+      tabSub: '08:28 · OUT',
+      dateLabel: '12/21 (월)',
+      teeTime: '08:28',
+      start: 'OUT 1번홀',
+      name: '미조베 컨트리 클럽',
+      nameJp: '溝辺カントリークラブ · 가고시라마',
+      par: 72,
+      greenText: '2그린 KING / QUEEN',
+      greens: [
+        { id: 'KING', label: 'KING', sub: '벤트' },
+        { id: 'QUEEN', label: 'QUEEN', sub: '버뮤다' }
+      ],
+      tees: [
+        { label: '백', sub: 'BACK' },
+        { label: '레귤러', sub: 'REG' },
+        { label: '프론트', sub: 'FRONT' },
+        { label: '레이디스', sub: 'LAD' }
+      ],
+      defaults: { tee: 1, green: 0 },
+      dracon: [2, 17],
+      nearpin: [7, 11],
+      facts: [
+        { k: '티오프', v: '08:28', s: 'OUT 1번홀 · 4인승 카트' },
+        { k: '그린', v: '2그린', s: 'KING 벤트 / QUEEN 버뮤다' },
+        { k: '코스', v: '파 72', s: '18홀 · 1인 8,380엔' }
+      ],
+      notes: [
+        { t: '<strong>7번</strong>은 연못을 넘기는 명물 파3(‘캇파’ 홀) — 핀 위치에 따라 핀 공략과 센터 공략을 나눠 잡으세요.', w: true },
+        { t: '<strong>9·13·18번</strong>은 왼쪽 연못이, 18번은 세컨드 샷 연못 캐리가 승부처입니다.' },
+        { t: '3번은 18홀 중 유일하게 연못이 없는 파3, 1번은 유일하게 벙커가 없는 홀입니다.' },
+        { t: '연습장 180yd·15타석 — 티오프 40분 전 도착해 웨지 감각부터 점검하세요.' }
+      ],
+      noteSrc: '공식 홈페이지 홀 설명 요약',
+      sections: [
+        { label: 'OUT', sub: '1–9 · 전반', holes: [1, 2, 3, 4, 5, 6, 7, 8, 9] },
+        { label: 'IN', sub: '10–18 · 후반', holes: [10, 11, 12, 13, 14, 15, 16, 17, 18] }
+      ],
+      holes: [
+        { n: 1, par: 4, h: 9, y: { KING: [380, 350, 315, 290], QUEEN: [373, 343, 308, 283] }, note: '유일하게 벙커가 없는 파4. 티샷이 잘 맞으면 핀을 직접 노려볼 만합니다.' },
+        { n: 2, par: 5, h: 17, y: { KING: [516, 493, 473, 418], QUEEN: [503, 480, 460, 400] }, note: '곧게 뻗은 롱홀, 세컨드부터 완만한 오르막. 그린은 앞쪽 입구(하나미치)로 붙입니다.' },
+        { n: 3, par: 3, h: 7, y: { KING: [167, 150, 123, 111], QUEEN: [155, 137, 112, 98] }, note: '유일하게 연못이 끼지 않는 파3. 그린 앞 큰 벙커 때문에 정확한 거리감이 필요합니다.' },
+        { n: 4, par: 4, h: 1, y: { KING: [416, 391, 360, 307], QUEEN: [406, 381, 350, 297] }, note: '왼쪽으로 연못이 이어지는 핸디캡 1번. 오른쪽 벙커 왼편으로 티샷을 보내는 게 최선.' },
+        { n: 5, par: 4, h: 15, y: { KING: [364, 341, 334, 301], QUEEN: [313, 300, 293, 255] }, note: '티샷부터 오르막인 미들홀. 짧지만 왼쪽 벙커와 세컨드 거리감을 조심.' },
+        { n: 6, par: 4, h: 3, y: { KING: [395, 371, 347, 327], QUEEN: [384, 360, 336, 316] }, note: '시원하게 내려다보는 파4. 오른쪽 벙커를 피해 페어웨이 왼쪽을 겨냥.' },
+        { n: 7, par: 3, h: 13, y: { KING: [177, 153, 132, 113], QUEEN: [166, 139, 118, 101] }, note: '연못을 건너는 명물 ‘캇파’ 파3. 핀 위치에 따라 죽이는 공략과 센터 공략을 갈라 잡습니다.' },
+        { n: 8, par: 5, h: 5, y: { KING: [562, 537, 518, 421], QUEEN: [537, 512, 493, 396] }, note: '18홀 최장 롱홀. 장타자도 2온은 어려우니 서드샷 승부로 버디를 노립니다.' },
+        { n: 9, par: 4, h: 11, y: { KING: [370, 347, 300, 259], QUEEN: [354, 331, 284, 243] }, note: '그린까지 왼쪽이 연못인 내리막 파4. 티샷은 페어웨이 정면에 보이는 벙커를 겨냥.' },
+        { n: 10, par: 4, h: 16, y: { KING: [370, 350, 317, 308], QUEEN: [362, 342, 309, 300] }, note: '짧은 미들홀. 오른쪽이 OB라 페어웨이 오른쪽 사이드를 노립니다.' },
+        { n: 11, par: 3, h: 12, y: { KING: [172, 153, 114, 98], QUEEN: [116, 97, 86, 86] }, note: '계곡을 넘는 파3. 그린 앞뒤 깊이가 얕아 클럽 선택을 신중하게.' },
+        { n: 12, par: 4, h: 6, y: { KING: [425, 403, 306, 292], QUEEN: [401, 379, 282, 268] }, note: '거리가 아주 긴 미들홀. 정면 벙커를 겨냥하고 오른쪽 OB를 경계.' },
+        { n: 13, par: 4, h: 2, y: { KING: [416, 398, 344, 323], QUEEN: [395, 377, 323, 302] }, note: '왼쪽 도그레그 파4. 거리도 길고 연못이 끼니 3온으로 파를 노리는 편이 안전.' },
+        { n: 14, par: 5, h: 18, y: { KING: [510, 476, 458, 437], QUEEN: [514, 480, 462, 441] }, note: '내리막 롱홀, 티샷에 따라 2온도 가능. 맑은 날은 사쿠라지마가 보입니다.' },
+        { n: 15, par: 4, h: 8, y: { KING: [408, 386, 363, 334], QUEEN: [382, 360, 337, 308] }, note: '길게 오르는 미들홀. 오른쪽 벙커를 피해 왼쪽으로, 그린은 2단.' },
+        { n: 16, par: 3, h: 4, y: { KING: [192, 173, 153, 135], QUEEN: [157, 138, 119, 100] }, note: '기리시마 연봉을 바라보는 파3. 그린 왼쪽이 큰 벙커라 센터를 겨냥.' },
+        { n: 17, par: 5, h: 10, y: { KING: [572, 532, 501, 422], QUEEN: [558, 518, 487, 408] }, note: '내리막 뒤 오르막으로 이어지는 긴 롱홀. 세컨드 지점 왼쪽이 급사면이라 오른쪽으로 보냅니다.' },
+        { n: 18, par: 4, h: 14, y: { KING: [404, 361, 321, 298], QUEEN: [394, 351, 311, 288] }, note: '왼쪽 도그레그 파4. 세컨드가 연못 캐리라 클럽 선택이 스코어를 가릅니다.' }
+      ]
+    },
+    {
+      id: 'yokogawa',
+      tab: '12/22 공항36',
+      tabSub: '08:14 · 요코가와 OUT',
+      dateLabel: '12/22 (화)',
+      teeTime: '08:14',
+      start: '요코가와 OUT 1번홀',
+      name: '가고시마 공항 36 CC',
+      nameJp: 'かごしま空港36CC · 横川コース',
+      par: 72,
+      greenText: '1그린 벤트',
+      greens: [{ id: 'G', label: '1그린', sub: '벤트' }],
+      tees: [
+        { label: '백', sub: 'BACK' },
+        { label: '레귤러', sub: 'REG' },
+        { label: '레이디스', sub: 'LAD' }
+      ],
+      defaults: { tee: 1, green: 0 },
+      dracon: [6, 16],
+      nearpin: [5, 17],
+      facts: [
+        { k: '티오프', v: '08:14', s: '요코가와 OUT · 셀프' },
+        { k: '그린', v: '1그린', s: '벤트(펜크로스) · 8ft' },
+        { k: '코스', v: '파 72', s: '6,340yd(REG) · 넓고 평평' }
+      ],
+      notes: [
+        { t: '넓고 평평한 미국식 코스 — <strong>맑은 날은 카트를 페어웨이에 넣을 수 있어</strong> 이동이 편합니다.' },
+        { t: '36홀에 벙커 135개. 그린 주변 러프보다 벙커가 많으니 <strong>온그린 우선</strong>으로 공략하세요.' },
+        { t: '로컬룰: <strong>5·8번</strong> 첫 타가 레드 페널티 구역이면 전방 특설티에서 3타째, <strong>18번</strong> 첫 타가 레드/OB면 전방 특설티에서 4타째로 이어서 칠 수 있습니다.', w: true },
+        { t: '드라콘 6번(450yd 파4·HDCP 1)은 이 코스 최장 파4 — 티샷 비거리가 그대로 스코어가 됩니다.' }
+      ],
+      noteSrc: '거리·핸디캡 기준 정리',
+      sections: [
+        { label: 'OUT', sub: '1–9 · 전반', holes: [1, 2, 3, 4, 5, 6, 7, 8, 9] },
+        { label: 'IN', sub: '10–18 · 후반', holes: [10, 11, 12, 13, 14, 15, 16, 17, 18] }
+      ],
+      holes: [
+        { n: 1, par: 4, h: 5, y: { G: [400, 380, 327] }, note: '오프닝 파4. 페어웨이가 넓으니 180~200yd를 남기는 위치로 티샷.' },
+        { n: 2, par: 4, h: 15, y: { G: [350, 330, 262] }, note: '짧은 파4. 드라이버 대신 200yd 안팎 유틸로 중앙, 짧은 어프로치로 버디 각.' },
+        { n: 3, par: 4, h: 3, y: { G: [420, 390, 328] }, note: '긴 파4(HDCP 3). 2온은 무리하니 3타째 100yd 이내로 남기는 설계.' },
+        { n: 4, par: 4, h: 11, y: { G: [380, 350, 262] }, note: '중거리 파4. 페어웨이가 넓어 정면 공략이 편합니다.' },
+        { n: 5, par: 3, h: 13, y: { G: [170, 160, 120] }, note: '니어핀 홀. 160yd 파3 — 그린 중앙이 가장 안전한 선택.' },
+        { n: 6, par: 4, h: 1, y: { G: [450, 410, 306] }, note: '최장 파4이자 드라콘·HDCP 1. 티샷을 최대한 멀리 보내고 남은 거리를 정확히 확인.' },
+        { n: 7, par: 5, h: 7, y: { G: [550, 530, 471] }, note: '파5. 2온은 무리하고 3타째 80~100yd를 남기는 편이 득점에 유리.' },
+        { n: 8, par: 3, h: 17, y: { G: [150, 130, 115] }, note: '짧은 파3. 앞뒤 바람을 확인하고 클럽 한 개 여유 있게.' },
+        { n: 9, par: 5, h: 9, y: { G: [530, 500, 394] }, note: '전반 마무리 파5. 그린 앞 100yd 지점을 미리 확인해 두세요.' },
+        { n: 10, par: 4, h: 4, y: { G: [420, 400, 328] }, note: '후반 첫 홀부터 긴 파4. 페어웨이 중앙으로 안전하게.' },
+        { n: 11, par: 5, h: 14, y: { G: [520, 500, 418] }, note: '파5. 세컨드에서 2온 가능성을 보고, 무리하면 3타째로 정리.' },
+        { n: 12, par: 4, h: 6, y: { G: [400, 390, 341] }, note: '중거리 파4. 150yd 남기고 두 번째 샷을 편하게.' },
+        { n: 13, par: 3, h: 18, y: { G: [190, 170, 131] }, note: 'HDCP 18(가장 쉬운 홀)인 170yd 파3 — 핀을 직접 노려볼 만합니다.' },
+        { n: 14, par: 4, h: 10, y: { G: [380, 350, 306] }, note: '짧은 파4. 220yd 유틸 후 웨지로 붙이는 투온 플랜.' },
+        { n: 15, par: 4, h: 16, y: { G: [360, 330, 223] }, note: '짧은 파4(HDCP 16). 과감하게 드라이버를 잡아도 되는 홀.' },
+        { n: 16, par: 5, h: 2, y: { G: [530, 500, 448] }, note: '드라콘·HDCP 2 파5. 길어서 티샷 하나로 홀 전체가 결정됩니다.' },
+        { n: 17, par: 3, h: 12, y: { G: [190, 160, 119] }, note: '니어핀 홀. 160~190yd 편차가 큰 파3 — 티 표시를 꼭 확인.' },
+        { n: 18, par: 4, h: 8, y: { G: [380, 360, 281] }, note: '마지막 파4. 첫 타가 레드/OB면 전방 특설티 4타째 규칙이 적용됩니다.' }
+      ]
+    },
+    {
+      id: 'aso',
+      tab: '12/23 아소 오쓰',
+      tabSub: '07:30 · IN',
+      dateLabel: '12/23 (수)',
+      teeTime: '07:30',
+      start: 'IN 10번홀 → OUT 1번홀',
+      name: '아소 오쓰 골프클럽',
+      nameJp: '阿蘇大津ゴルフクラブ · 구마모토',
+      par: 72,
+      greenText: '2그린 (17번 단일)',
+      greens: [{ id: 'G', label: '2그린', sub: '17번만 단일' }],
+      tees: [
+        { label: '블루', sub: 'BLUE' },
+        { label: '화이트', sub: 'WHITE' },
+        { label: '그린', sub: 'GREEN' },
+        { label: '레드', sub: 'RED' }
+      ],
+      defaults: { tee: 1, green: 0 },
+      dracon: [8, 12],
+      nearpin: [4, 16],
+      facts: [
+        { k: '티오프', v: '07:30', s: 'IN 10번홀 시작' },
+        { k: '그린', v: '2그린', s: '17번만 단일 세로 2단' },
+        { k: '코스', v: '파 72', s: '6,040yd(WHITE) · 스루플레이' }
+      ],
+      notes: [
+        { t: '<strong>IN 코스(10번)부터 시작해 18번을 마친 뒤 OUT 1번으로 이동</strong>합니다. 순서가 뒤바뀌지 않게 주의하세요.', w: true },
+        { t: '<strong>16번</strong>은 연못을 건너는 파3(니어핀), <strong>18번</strong>은 페어웨이가 연못 쪽으로 기울고 왼쪽이 OB입니다.', w: true },
+        { t: '<strong>13번</strong>은 레귤러 티 기준 284yd 앞에 연못 — 갈지 접을지 첫 타 전에 정하세요.' },
+        { t: '오후에는 바람 방향이 바뀝니다. 14번 오르막과 함께 바람을 계산해야 스코어가 지켜집니다.' }
+      ],
+      noteSrc: '코스 가이드 홀 설명 요약',
+      sections: [
+        { label: 'IN', sub: '10–18 · 먼저', holes: [10, 11, 12, 13, 14, 15, 16, 17, 18], first: true },
+        { label: 'OUT', sub: '1–9 · 나중', holes: [1, 2, 3, 4, 5, 6, 7, 8, 9] }
+      ],
+      holes: [
+        { n: 1, par: 4, h: 7, y: { G: [425, 411, 354, 255] }, note: '티샷은 확실히 페어웨이 중앙. 장타자는 왼쪽 뒤편 OB를 조심하고 옆바람까지 계산.' },
+        { n: 2, par: 4, h: 1, y: { G: [436, 385, 352, 252] }, note: '아소 산맥이 보이는 어려운 장거리 파4. 슬라이스는 오른쪽 OB, 왼쪽 계곡은 안전하지만 나무에 걸리기 쉽습니다.' },
+        { n: 3, par: 4, h: 15, y: { G: [364, 348, 304, 220] }, note: '비거리보다 컨트롤이 필요한 파4. 티샷은 오른쪽 벙커 왼쪽 끝, 세컨드는 가드벙커 주의.' },
+        { n: 4, par: 3, h: 9, y: { G: [149, 139, 112, 94] }, note: '좌우 연못에 왼쪽 그린 앞 가드벙커. 그린을 놓치면 어프로치가 어렵고 옆바람이 변수 — 니어핀 홀.' },
+        { n: 5, par: 4, h: 11, y: { G: [364, 337, 315, 245] }, note: '벙커 세 개를 피해 페어웨이 약간 오른쪽. 짧지만 두 그린 모두 굴곡이 많은 어려운 그린.' },
+        { n: 6, par: 5, h: 13, y: { G: [467, 437, 385, 363] }, note: '좌우 OB에 왼쪽 도그레그 코너 연못도 OB. 평균 타자는 중앙, 장타자는 왼쪽 벙커 오른쪽을 겨냥하면 2온도 가능.' },
+        { n: 7, par: 3, h: 17, y: { G: [111, 97, 97, 91] }, note: '거리·바람·2단 그린 핀 위치를 함께 봐야 하는 짧은 파3. 그린을 놓치면 트러블, 왼쪽 그린 왼쪽은 OB.' },
+        { n: 8, par: 4, h: 3, y: { G: [394, 366, 326, 280] }, note: '오른쪽 벙커·OB 때문에 안전은 왼쪽이지만 세컨드가 어려워집니다. 자신 있으면 오른쪽이 최적 — 드라콘 홀.' },
+        { n: 9, par: 5, h: 5, y: { G: [576, 553, 488, 380] }, note: '가장 긴 좌도그레그 파5. 티샷은 페어웨이 오른쪽, 그린 앞 그래스벙커를 대비해 세컨드 잔여 거리를 계산.' },
+        { n: 10, par: 4, h: 12, y: { G: [396, 376, 343, 255] }, note: '티샷은 좌우 바람을 보며 페어웨이 왼쪽으로. 오른쪽으로 휘면 OB. 세컨드는 페어웨이 기복과 배경에 거리감을 속지 말 것.' },
+        { n: 11, par: 3, h: 6, y: { G: [194, 163, 119, 100] }, note: '거리가 있는 파3. 앞뒤 바람을 보고 그린 앞에서 승부. 오른쪽 그린일 때는 오른쪽 사면 공략도 방법, 왼쪽 OB 주의.' },
+        { n: 12, par: 4, h: 18, y: { G: [336, 326, 305, 210] }, note: '왼쪽 OB만 조심하면 페어웨이 중앙으로 힘껏. 드라콘 홀 — 티잉그라운드를 둘러싼 암벽이 볼거리.' },
+        { n: 13, par: 4, h: 2, y: { G: [402, 380, 355, 275] }, note: '레귤러 티에서 284yd 앞 연못이 클럽 선택을 어렵게 합니다. 갈지 접을지 명확히, 티샷은 페어웨이 왼쪽.' },
+        { n: 14, par: 5, h: 14, y: { G: [465, 449, 424, 332] }, note: '티샷·세컨드 모두 중앙. 세컨드부터 왼쪽 OB 주의, 장타자는 2온 가능. 오르막 계산이 좋은 스코어의 열쇠.' },
+        { n: 15, par: 4, h: 4, y: { G: [399, 374, 338, 290] }, note: '약간 오른쪽으로 꺾이는 파4. 티샷 중앙, 장타자는 오른쪽 벙커 왼쪽 끝. 세컨드를 오른쪽에 떨어뜨리면 트러블.' },
+        { n: 16, par: 3, h: 16, y: { G: [120, 98, 98, 98] }, note: '연못을 건너는 파3. 거리와 바람을 확인하고 끝까지 쳐내기 — 두 그린 모두 2단, 니어핀 홀.' },
+        { n: 17, par: 4, h: 10, y: { G: [359, 334, 246, 200] }, note: '코스 오른쪽이 그린 옆까지 연못이라 티샷은 페어웨이 약간 왼쪽. 코스 유일의 단일그린이 세로로 길고 단차 큰 2단.' },
+        { n: 18, par: 5, h: 8, y: { G: [499, 467, 400, 360] }, note: '페어웨이가 연못 쪽으로 기울어 티샷은 왼쪽이 안전(왼쪽 끝은 OB). 그린 주변 트랩이 많아 그린 중앙을 확실히.' }
+      ]
+    }
+  ];
+
+  /* ── 저장 helpers ───────────────────── */
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+  function ssGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function ssSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+
+  var courseId = ssGet('ydb_course');
+  if (!COURSES.some(function (c) { return c.id === courseId; })) courseId = COURSES[0].id;
+  var unit = ssGet('ydb_unit') === 'm' ? 'm' : 'yd';
+
+  function cur() {
+    for (var i = 0; i < COURSES.length; i++) if (COURSES[i].id === courseId) return COURSES[i];
+    return COURSES[0];
+  }
+  function selTee(c) {
+    var i = parseInt(ssGet('ydb_tee_' + c.id), 10);
+    return (i >= 0 && i < c.tees.length) ? i : c.defaults.tee;
+  }
+  function selGreen(c) {
+    var i = parseInt(ssGet('ydb_green_' + c.id), 10);
+    return (i >= 0 && i < c.greens.length) ? i : c.defaults.green;
+  }
+  function holeOf(c, n) {
+    for (var i = 0; i < c.holes.length; i++) if (c.holes[i].n === n) return c.holes[i];
+    return null;
+  }
+  function ydOf(c, hole, ti, gi) {
+    return hole.y[c.greens[gi].id][ti];
+  }
+  function disp(v) { return unit === 'm' ? Math.round(v * M) : v; }
+  function otherDisp(v) {
+    return unit === 'm' ? v + ' yd' : Math.round(v * M) + ' m';
+  }
+  function unitShort() { return unit === 'm' ? 'm' : 'yd'; }
+  function nf(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function scoreKey(c, n) { return 'ydb_s_' + c.id + '_' + n; }
+  function readScore(c, n) {
+    var v = lsGet(scoreKey(c, n));
+    var i = parseInt(v, 10);
+    return (v !== null && v !== '' && !isNaN(i) && i >= 0 && i < 30) ? i : null;
+  }
+  function totalOf(c, ti, gi) {
+    var t = 0;
+    c.holes.forEach(function (h) { t += ydOf(c, h, ti, gi); });
+    return t;
+  }
+  function nineTotal(c, sec, ti, gi) {
+    var t = 0;
+    sec.holes.forEach(function (n) { t += ydOf(c, holeOf(c, n), ti, gi); });
+    return t;
+  }
+
+  /* ── 렌더 ───────────────────────────── */
+  var $ = function (s) { return document.querySelector(s); };
+
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  function renderTabs() {
+    $('#tabs').innerHTML = COURSES.map(function (c) {
+      return '<button class="tab' + (c.id === courseId ? ' on' : '') + '" data-course="' + c.id + '">' +
+        esc(c.tab) + '<span>' + esc(c.tabSub) + '</span></button>';
+    }).join('');
+  }
+
+  function renderCourse() {
+    var c = cur(), ti = selTee(c), gi = selGreen(c);
+    var total = totalOf(c, ti, gi);
+
+    var facts = c.facts.map(function (f) {
+      return '<div class="stat"><dt>' + esc(f.k) + '</dt><dd class="sm">' + esc(f.v) +
+        '</dd><div style="font-size:10px;color:var(--muted);line-height:1.35;margin-top:1px">' + esc(f.s) + '</div></div>';
+    }).join('');
+
+    var greenChips = '';
+    if (c.greens.length > 1) {
+      greenChips = '<div class="ctl"><span class="ctl-lb">그린</span><div class="chips" id="greenChips">' +
+        c.greens.map(function (g, i) {
+          return '<button class="chip' + (i === gi ? ' on' : '') + '" data-green="' + i + '">' + esc(g.label) +
+            '<small>' + esc(g.sub) + '</small></button>';
+        }).join('') + '</div></div>';
+    }
+
+    var notes = c.notes.map(function (n) {
+      return '<li' + (n.w ? ' class="warn"' : '') + '>' + n.t + '</li>';
+    }).join('');
+
+    $('#courseCard').innerHTML =
+      '<div class="ch-top">' +
+        '<div><div class="ch-date">' + esc(c.dateLabel) + ' · ' + esc(c.start) + '</div>' +
+        '<h2 class="ch-name">' + esc(c.name) + '</h2>' +
+        '<div class="ch-jp">' + esc(c.nameJp) + '</div></div>' +
+        '<span class="ch-tee">' + esc(c.teeTime) + '</span>' +
+      '</div>' +
+      '<div class="ch-stats">' + facts + '</div>' +
+      '<div class="badges">' +
+        '<a class="tag g" style="text-decoration:none" href="#scorecard">총장 ' + nf(disp(total)) + unitShort() + '</a>' +
+        '<span class="tag d">드라콘 ' + c.dracon.map(function (n) { return n + 'H'; }).join(' · ') + '</span>' +
+        '<span class="tag n">니어핀 ' + c.nearpin.map(function (n) { return n + 'H'; }).join(' · ') + '</span>' +
+        '<span class="tag g">' + esc(c.greenText) + '</span>' +
+      '</div>' +
+      '<ul class="ch-notes">' + notes + '</ul>' +
+      '<div class="controls">' +
+        '<div class="ctl"><span class="ctl-lb">단위</span><div class="seg" id="unitSeg">' +
+          '<button data-unit="yd" class="' + (unit === 'yd' ? 'on' : '') + '">yd</button>' +
+          '<button data-unit="m" class="' + (unit === 'm' ? 'on' : '') + '">m</button>' +
+        '</div></div>' +
+        '<div class="ctl"><span class="ctl-lb">티</span><div class="chips" id="teeChips">' +
+          c.tees.map(function (t, i) {
+            return '<button class="chip' + (i === ti ? ' on' : '') + '" data-tee="' + i + '">' + esc(t.label) +
+              '<small>' + esc(t.sub) + '</small></button>';
+          }).join('') + '</div></div>' +
+        greenChips +
+      '</div>';
+  }
+
+  function scoreSum(c) {
+    var res = { per: [], total: 0, count: 0, parEntered: 0, parTotal: 0 };
+    c.sections.forEach(function (sec) {
+      var sum = 0, cnt = 0, par = 0;
+      sec.holes.forEach(function (n) {
+        var h = holeOf(c, n), v = readScore(c, n);
+        if (v !== null) { sum += v; cnt++; par += h.par; }
+      });
+      res.per.push({ sum: sum, count: cnt, par: par });
+      res.total += sum; res.count += cnt; res.parEntered += par;
+    });
+    c.holes.forEach(function (h) { res.parTotal += h.par; });
+    return res;
+  }
+
+  function diffText(d) {
+    if (d === 0) return '이븐';
+    return (d > 0 ? '+' : '−') + Math.abs(d);
+  }
+
+  function renderScorecard() {
+    var c = cur(), ti = selTee(c), gi = selGreen(c);
+    var sm = scoreSum(c);
+    var html = '<div class="sc-head"><h3 class="sc-title">스코어카드</h3>' +
+      '<div class="sc-legend"><i>D</i> 드라콘 · <i>N</i> 니어핀<br>금색 칸 = HDCP 1–3</div></div>';
+
+    c.sections.forEach(function (sec, si) {
+      var secPar = 0;
+
+      var head = '<div class="nine-cap"><span' + (sec.first ? ' class="n-first"' : '') + '>' + sec.label + '</span>' +
+        '<span class="n-sub">' + esc(sec.sub) + '</span>' +
+        '<span class="n-end">' + nf(disp(nineTotal(c, sec, ti, gi))) + ' ' + unitShort() + '</span></div>';
+
+      var thead = '<tr><th class="lab"></th>';
+      sec.holes.forEach(function (n) {
+        var h = holeOf(c, n);
+        var flags = '';
+        if (c.dracon.indexOf(n) >= 0) flags += '<i class="fl d">D</i>';
+        else if (c.nearpin.indexOf(n) >= 0) flags += '<i class="fl n">N</i>';
+        else flags += '<i class="fl"></i>';
+        thead += '<th><span class="th-hole"><b>' + n + '</b>' + flags + '</span></th>';
+      });
+      thead += '<th class="tot">계</th></tr>';
+
+      var parRow = '<tr><th class="lab">파</th>', hdRow = '<tr><th class="lab">HDCP</th>', ydRow = '<tr><th class="lab">거리</th>';
+      var scRow = '<tr class="myrow"><th class="lab">스코어</th>';
+      var sumCell = '<td class="tot">' + (sm.per[si].count ? sm.per[si].sum : '') + '</td>';
+
+      sec.holes.forEach(function (n) {
+        var h = holeOf(c, n);
+        var cls = h.h <= 3 ? ' class="tough"' : '';
+        secPar += h.par;
+        parRow += '<td' + cls + '>' + h.par + '</td>';
+        hdRow += '<td' + cls + '>' + h.h + '</td>';
+        ydRow += '<td' + cls + '>' + nf(disp(ydOf(c, h, ti, gi))) + '</td>';
+        var v = readScore(c, n);
+        scRow += '<td' + cls + '><input class="cell" type="text" inputmode="numeric" maxlength="2" ' +
+          'aria-label="' + n + '번 홀 스코어" data-hole="' + n + '" value="' + (v === null ? '' : v) + '"></td>';
+      });
+      parRow += '<td class="tot">' + secPar + '</td></tr>';
+      hdRow += '<td class="tot"></td></tr>';
+      ydRow += '<td class="tot">' + nf(disp(nineTotal(c, sec, ti, gi))) + '</td></tr>';
+      scRow += sumCell + '</tr>';
+
+      html += head + '<div class="sc-wrap"><table class="sc"><thead>' + thead + '</thead><tbody>' +
+        parRow + hdRow + ydRow + scRow + '</tbody></table></div>';
+    });
+
+    /* 요약 */
+    var first = sm.per[0], second = sm.per[1];
+    function box(k, p, cls) {
+      var v = p.count ? p.sum : '—';
+      var d;
+      if (!p.count) d = '<div class="d">' + p.count + '/9홀 입력</div>';
+      else {
+        var dd = p.sum - p.par;
+        d = '<div class="d' + (dd > 0 ? ' plus' : (dd < 0 ? ' minus' : '')) + '">' +
+          (p.count === 9 ? '' : p.count + '/9홀 · ') + '파 ' + p.par + ' 대비 ' + diffText(dd) + '</div>';
+      }
+      return '<div class="sum-box ' + (cls || '') + '"><div class="k">' + k + '</div><div class="v">' + v + '</div>' + d + '</div>';
+    }
+    html += '<div class="sc-sum">' +
+      box(first.label || c.sections[0].label, first) +
+      box(second.label || c.sections[1].label, second) +
+      '<div class="sum-box total"><div class="k">합계</div><div class="v">' + (sm.count ? sm.total : '—') + '</div>' +
+      '<div class="d">' + (sm.count ? sm.count + '/18홀 · 파 ' + sm.parEntered + ' 대비 ' + diffText(sm.total - sm.parEntered) : '0/18홀 입력') + '</div></div>' +
+      '</div>';
+
+    html += '<div class="sc-tools"><span>스코어는 이 기기에 자동 저장됩니다</span>' +
+      '<span id="resetWrap"><button class="ghost" id="resetBtn" type="button">스코어 지우기</button>' +
+      '<span class="confirm" id="resetConfirm"><button class="yes" id="resetYes" type="button">지우기</button>' +
+      '<button id="resetNo" type="button">취소</button></span></span></div>';
+
+    $('#scorecard').innerHTML = html;
+
+    /* 요약 박스 라벨: Aso는 IN이 먼저 */
+    var boxes = document.querySelectorAll('#scorecard .sc-sum .sum-box');
+    c.sections.forEach(function (sec, i) {
+      if (boxes[i]) boxes[i].querySelector('.k').textContent = sec.label + ' ' + sec.sub.split(' ')[0];
+    });
+    if (boxes[2]) boxes[2].querySelector('.k').textContent = '합계 (파 ' + sm.parTotal + ')';
+  }
+
+  function renderNotes() {
+    var c = cur(), ti = selTee(c), gi = selGreen(c);
+    var html = '<div class="nt-head"><h3 class="nt-title">홀별 공략 메모</h3>' +
+      '<div class="nt-src">' + esc(c.noteSrc) + '<br>' + disp(totalOf(c, ti, gi)).toLocaleString('en-US') + ' ' + unitShort() + ' 기준</div></div>';
+
+    c.sections.forEach(function (sec) {
+      html += '<div class="nt-sec">' + sec.label + ' · ' + esc(sec.sub) + '</div>';
+      sec.holes.forEach(function (n) {
+        var h = holeOf(c, n);
+        var yd = ydOf(c, h, ti, gi);
+        var tags = '';
+        if (c.dracon.indexOf(n) >= 0) tags += '<span class="tag d">드라콘</span>';
+        if (c.nearpin.indexOf(n) >= 0) tags += '<span class="tag n">니어핀</span>';
+        html += '<div class="hole' + (h.h <= 3 ? ' tough' : '') + '">' +
+          '<div class="num">' + n + '</div>' +
+          '<div class="hmeta"><span class="par">PAR ' + h.par + '</span><span>HDCP ' + h.h + '</span>' + tags + '</div>' +
+          '<div class="hdist"><b>' + nf(disp(yd)) + '</b><span class="u">' + unitShort() + '</span>' +
+          '<small>' + otherDisp(yd) + '</small></div>' +
+          '<p class="hnote">' + esc(h.note) + '</p>' +
+        '</div>';
+      });
+    });
+
+    $('#notesCard').innerHTML = html;
+  }
+
+  function renderConv() {
+    var vals = [50, 75, 100, 125, 150, 175, 200, 225, 250, 275, 300, 350, 400];
+    $('#convGrid').innerHTML = vals.map(function (v) {
+      return '<div class="conv-cell"><span>' + v + ' yd</span><span>' + Math.round(v * M) + ' m</span></div>';
+    }).join('');
+  }
+
+  function refreshSums() {
+    var c = cur(), sm = scoreSum(c);
+    var cells = document.querySelectorAll('#scorecard .myrow td.tot');
+    c.sections.forEach(function (sec, i) {
+      if (cells[i]) cells[i].textContent = sm.per[i].count ? sm.per[i].sum : '';
+    });
+    var boxes = document.querySelectorAll('#scorecard .sc-sum .sum-box');
+    c.sections.forEach(function (sec, i) {
+      var p = sm.per[i], b = boxes[i];
+      if (!b) return;
+      b.querySelector('.v').textContent = p.count ? p.sum : '—';
+      var d = b.querySelector('.d');
+      if (!p.count) { d.textContent = '0/9홀 입력'; d.className = 'd'; }
+      else {
+        var dd = p.sum - p.par;
+        d.textContent = (p.count === 9 ? '' : p.count + '/9홀 · ') + '파 ' + p.par + ' 대비 ' + diffText(dd);
+        d.className = 'd' + (dd > 0 ? ' plus' : (dd < 0 ? ' minus' : ''));
+      }
+    });
+    var tb = boxes[2];
+    if (tb) {
+      tb.querySelector('.v').textContent = sm.count ? sm.total : '—';
+      tb.querySelector('.d').textContent = sm.count
+        ? sm.count + '/18홀 · 파 ' + sm.parEntered + ' 대비 ' + diffText(sm.total - sm.parEntered)
+        : '0/18홀 입력';
+    }
+  }
+
+  function renderAll() {
+    renderTabs();
+    renderCourse();
+    renderScorecard();
+    renderNotes();
+    $('#dday').textContent = dday();
+  }
+
+  function dday() {
+    try {
+      var now = new Date();
+      var t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      var tgt = new Date(2026, 11, 21);
+      var d = Math.round((tgt - t0) / 86400000);
+      if (d > 0) return 'D-' + d;
+      if (d === 0) return 'D-DAY';
+      return 'D+' + Math.abs(d);
+    } catch (e) { return ''; }
+  }
+
+  /* ── 이벤트 ─────────────────────────── */
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('button, a') : null;
+    if (!t) return;
+
+    if (t.dataset && t.dataset.course) {
+      courseId = t.dataset.course;
+      ssSet('ydb_course', courseId);
+      renderAll();
+      return;
+    }
+    if (t.dataset && t.dataset.unit) {
+      unit = t.dataset.unit;
+      ssSet('ydb_unit', unit);
+      renderCourse(); renderScorecard(); renderNotes();
+      return;
+    }
+    if (t.dataset && t.dataset.tee !== undefined && t.dataset.tee !== '') {
+      var c1 = cur();
+      ssSet('ydb_tee_' + c1.id, t.dataset.tee);
+      renderCourse(); renderScorecard(); renderNotes();
+      return;
+    }
+    if (t.dataset && t.dataset.green !== undefined && t.dataset.green !== '') {
+      var c2 = cur();
+      ssSet('ydb_green_' + c2.id, t.dataset.green);
+      renderCourse(); renderScorecard(); renderNotes();
+      return;
+    }
+    if (t.id === 'resetBtn') {
+      document.getElementById('resetBtn').style.display = 'none';
+      document.getElementById('resetConfirm').classList.add('show');
+      return;
+    }
+    if (t.id === 'resetNo') {
+      document.getElementById('resetConfirm').classList.remove('show');
+      document.getElementById('resetBtn').style.display = '';
+      return;
+    }
+    if (t.id === 'resetYes') {
+      var c3 = cur();
+      c3.holes.forEach(function (h) { lsSet(scoreKey(c3, h.n), null); });
+      renderScorecard();
+      return;
+    }
+  });
+
+  document.addEventListener('input', function (e) {
+    var el = e.target;
+    if (!el.classList || !el.classList.contains('cell')) return;
+    var n = parseInt(el.dataset.hole, 10);
+    var c = cur();
+    var raw = el.value.replace(/[^0-9]/g, '').slice(0, 2);
+    if (raw !== el.value) el.value = raw;
+    if (raw === '') lsSet(scoreKey(c, n), null);
+    else lsSet(scoreKey(c, n), String(parseInt(raw, 10)));
+    refreshSums();
+  });
+
+  renderAll();
+  renderConv();
+})();
+</script>
+</body>
+</html>
